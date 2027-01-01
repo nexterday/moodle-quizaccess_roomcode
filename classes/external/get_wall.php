@@ -48,6 +48,7 @@ class get_wall extends external_api {
             'roomid' => new external_value(PARAM_INT, 'Room'),
             'after' => new external_value(PARAM_INT, 'Send only codes that begin later than this', VALUE_DEFAULT, 0),
             'key' => new external_value(PARAM_ALPHANUM, 'Key of the last answer', VALUE_DEFAULT, ''),
+            'lang' => new external_value(PARAM_LANG, 'Language of the wall; empty for that of the person', VALUE_DEFAULT, ''),
         ]);
     }
 
@@ -58,13 +59,22 @@ class get_wall extends external_api {
      * @param int $roomid
      * @param int $after
      * @param string $key
+     * @param string $lang
      * @return array
      */
-    public static function execute(int $cmid, int $roomid, int $after = 0, string $key = ''): array {
-        $params = self::validate_parameters(self::execute_parameters(), compact('cmid', 'roomid', 'after', 'key'));
+    public static function execute(int $cmid, int $roomid, int $after = 0, string $key = '', string $lang = ''): array {
+        $params = self::validate_parameters(self::execute_parameters(), compact('cmid', 'roomid', 'after', 'key', 'lang'));
         self::validate_context(\context_module::instance($params['cmid']));
         $access = new access($params['cmid'], 'viewreport');
-        return wall::state($access, $access->room($params['roomid']), microtime(true), $params['after'], $params['key']);
+        $room = $access->room($params['roomid']);
+        $before = $params['lang'] ? force_current_language($params['lang']) : '';
+        try {
+            return wall::state($access, $room, microtime(true), $params['after'], $params['key']);
+        } finally {
+            if ($params['lang']) {
+                force_current_language($before);
+            }
+        }
     }
 
     /**

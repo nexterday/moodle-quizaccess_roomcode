@@ -30,18 +30,19 @@
     * open, waiting, closes - door
     * digits, length, size, path - present code
     * in, all - people
+    * lang - language chosen for the wall, or nothing
     * languages - each with name, url, lang, current
 
     Example context (json):
     {
-        "cmid": 5, "display": 0, "roomid": 2, "name": "HG E 7", "quiz": "Midterm: beams and trusses", "action": "#", "sesskey": "x",
+        "cmid": 5, "display": 0, "lang": "en", "roomid": 2, "name": "HG E 7", "quiz": "Midterm: beams and trusses", "action": "#", "sesskey": "x",
         "canopen": true, "state": "{}", "open": true, "waiting": false, "closes": "The door closes at 10:15.",
         "hasdigits": true, "hasqr": true, "digits": [{"part": "482"}, {"part": "913"}], "length": 6,
         "size": 3, "path": "M0 0h3v1h-3z", "in": 87, "all": 135, "how": "Scan the picture with your phone.",
         "haslanguages": true, "languages": [{"name": "English", "url": "#", "lang": "en", "current": true}], "back": "#"
     }
 }}
-<div class="roomcode roomcode-wall" data-region="roomcode-wall" data-cmid="{{cmid}}" data-room="{{roomid}}" data-state="{{state}}"
+<div class="roomcode roomcode-wall" data-region="roomcode-wall" data-cmid="{{cmid}}" data-room="{{roomid}}" data-lang="{{lang}}" data-state="{{state}}"
     data-display="{{display}}" data-open="{{#open}}1{{/open}}{{^open}}0{{/open}}"
     data-next="{{#str}}newcodein, quizaccess_roomcode, %s{{/str}}"
     data-of="{{#str}}ofarein, quizaccess_roomcode, %s{{/str}}">
@@ -60,9 +61,9 @@
             {{/canopen}}
             <div class="btn-group" role="group" aria-label="{{#str}}size, quizaccess_roomcode{{/str}}" data-region="size" hidden>
                 <button type="button" class="btn btn-outline-secondary" data-action="smaller"
-                    aria-label="{{#str}}smaller, quizaccess_roomcode{{/str}}"><span aria-hidden="true">A&minus;</span></button>
+                    aria-label="{{#str}}smaller, quizaccess_roomcode{{/str}}"><span aria-hidden="true" dir="ltr">A&minus;</span></button>
                 <button type="button" class="btn btn-outline-secondary" data-action="larger"
-                    aria-label="{{#str}}larger, quizaccess_roomcode{{/str}}"><span aria-hidden="true">A+</span></button>
+                    aria-label="{{#str}}larger, quizaccess_roomcode{{/str}}"><span aria-hidden="true" dir="ltr">A+</span></button>
             </div>
             {{#haslanguages}}
                 <div class="dropdown">
@@ -93,7 +94,7 @@
         <div class="roomcode-side">
             {{#hasdigits}}
                 <div class="roomcode-stack">
-                    <p class="roomcode-digits" data-region="digits" data-length="{{length}}">{{#digits}}<span>{{part}}</span> {{/digits}}</p>
+                    <p class="roomcode-digits" dir="ltr" data-region="digits" data-length="{{length}}">{{#digits}}<span>{{part}}</span> {{/digits}}</p>
                 </div>
             {{/hasdigits}}
             <div class="roomcode-state">

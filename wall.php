@@ -78,9 +78,8 @@ if ($door >= 0 && data_submitted()) {
 
 // The language of the wall is that of the room, not that of the teacher, and it must not change the session.
 $languages = get_string_manager()->get_list_of_translations();
-if (isset($languages[$language])) {
-    force_current_language($language);
-}
+$language = isset($languages[$language]) ? $language : '';
+$before = $language ? force_current_language($language) : '';
 $choices = [];
 foreach (count($languages) > 1 ? $languages : [] as $code => $name) {
     $choices[] = [
@@ -105,6 +104,7 @@ echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('quizaccess_roomcode/wall', [
     'cmid' => $cmid,
     'roomid' => $room->id,
+    'lang' => $language,
     'name' => (string)$room->name === '' ? '' : format_string($room->name),
     'quiz' => $quizname,
     'action' => $url->out(false),
@@ -129,3 +129,7 @@ echo $OUTPUT->render_from_template('quizaccess_roomcode/wall', [
     'back' => $access->quizobj->view_url()->out(false),
 ]);
 echo $OUTPUT->footer();
+if ($language) {
+    // Moodle keeps a forced language in the session, so the other pages of the teacher would change too.
+    force_current_language($before);
+}

@@ -138,7 +138,6 @@ Styles of Quiz room code.
 .roomcode-digits {
     --rc-share: .265;
     --rc-digits: min(calc(var(--rc-side) * var(--rc-share) * var(--rc-size)), calc(var(--rc-side) * var(--rc-share) * 1.05), 42vh);
-    direction: ltr;
     display: flex;
     font-size: var(--rc-digits);
     font-variant-numeric: tabular-nums;
@@ -292,12 +291,13 @@ Styles of Quiz room code.
 }
 
 /* The field of the student: as easy to read as the wall. */
-input.form-control.roomcode-field {
-    direction: ltr;
+.roomcode-field input.form-control {
     font-size: 1.5rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: .1em;
     max-width: 12em;
+    /* Keeps the message below a wrong code in view: Moodle 5.3 has a bar at the lower edge of a phone. */
+    scroll-margin-block: 6rem 12rem;
 }
 
 .roomcode-message {
@@ -517,7 +517,6 @@ input.form-control.roomcode-field {
 }
 
 .roomcode-slips strong {
-    direction: ltr;
     font-size: 1.5rem;
     font-variant-numeric: tabular-nums;
 }

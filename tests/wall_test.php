@@ -165,6 +165,18 @@ final class wall_test extends door_testcase {
     }
 
     /**
+     * The texts for the wall come in its own language, and the person keeps theirs.
+     */
+    public function test_language(): void {
+        global $SESSION;
+        $room = $this->open_door();
+        $SESSION->forcelang = '';
+        $answer = $this->call(get_wall::class, [$this->quiz->cmid, $room->id, 0, '', 'en']);
+        $this->assertTrue($answer['open']);
+        $this->assertSame('', $SESSION->forcelang);
+    }
+
+    /**
      * The room of another quiz cannot be reached through a quiz the person may look after.
      */
     public function test_room_of_other_quiz(): void {

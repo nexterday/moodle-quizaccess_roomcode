@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Two rooms have two walls with different codes: HG E 7 shows 913058, HG F 30 shows 660214. A student of HG E 7 types the code of HG F 30 and reads: your room is HG E 7. The student goes there, or staff let the student in.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="16" y="4" width="129" height="24" fill="#0d1117"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">1 two walls</text>
+<rect x="20" y="84" width="116" height="86" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<text x="78.0" y="76" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">HG E 7</text>
+<rect x="152" y="84" width="116" height="86" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<text x="210.0" y="76" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">HG F 30</text>
+<text x="78" y="134" font-size="19" font-weight="700" fill="#e6edf3" text-anchor="middle" xml:space="preserve">913058</text>
+<text x="210" y="134" font-size="19" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">660214</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">Each room has its own</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">code.</text>
+<path d="M303 147l-12-9v18z" fill="#9198a1"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="322" y="4" width="140" height="24" fill="#0d1117"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">2 wrong room</text>
+<rect x="370" y="70" width="160" height="66" rx="4" fill="none" stroke="#6e7681" stroke-width="2.4"/>
+<path d="M360 142h180" fill="none" stroke="#6e7681" stroke-width="4"/>
+<text x="450.0" y="99" font-size="14" font-weight="700" fill="#e6edf3" text-anchor="middle" xml:space="preserve">Your room is</text>
+<text x="450.0" y="121" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">HG E 7</text>
+<text x="450" y="174" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">typed: 660214</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">The message names the</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">right one.</text>
+<path d="M609 147l-12-9v18z" fill="#9198a1"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#6e7681" stroke-width="1.6"/>
+<rect x="628" y="4" width="150" height="24" fill="#0d1117"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#e6edf3" text-anchor="start" xml:space="preserve">3 sort it out</text>
+<rect x="638" y="80" width="236" height="32" rx="8" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="756.0" y="101" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="middle" xml:space="preserve">go to HG E 7</text>
+<text x="756" y="134" font-size="14" font-weight="400" fill="#9198a1" text-anchor="middle" xml:space="preserve">or</text>
+<rect x="638" y="146" width="236" height="32" rx="8" fill="none" stroke="#6e7681" stroke-width="2"/>
+<text x="756.0" y="167" font-size="15" font-weight="700" fill="#5eead4" text-anchor="middle" xml:space="preserve">staff: let in</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">It does not count as a</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#e6edf3" text-anchor="start" xml:space="preserve">wrong try.</text>
+</g>
+</svg>

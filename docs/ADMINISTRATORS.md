@@ -34,6 +34,9 @@ servers makes codes fail. Nothing is kept in files on a single server.
 Each wall asks for new codes every five seconds, and each open staff list every six. A computer that waits for a phone asks
 every three seconds, for five minutes at most. Measured figures are in the [test plan](TEST_PLAN.md).
 
+A typed code is judged when the server gets to it. If the server needs longer than half a minute to answer at the start of an
+exam, codes are too old by then. Choose 60 seconds on a slow server, and do a trial with the real number of people.
+
 ## Deletion
 
 The task "Delete old lists of room entries" runs each night. It deletes lists, checked identities, wrong tries and paper codes when

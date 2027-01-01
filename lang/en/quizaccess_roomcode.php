@@ -68,7 +68,7 @@ Before the quiz starts, a member of staff has to open the wall and the door. Wit
 $string['entercode'] = 'Please type the code that is shown in the room.';
 $string['entry'] = 'Entry into the room';
 $string['entrylist'] = 'List';
-$string['entrylist_how'] = 'Everybody who came in, with the time. Names are deleted after {$a} days.';
+$string['entrylist_how'] = 'Everybody who came in, with the time. Days until the names are deleted: {$a}.';
 $string['event_exemption_added'] = 'Somebody needs no code';
 $string['event_exemption_removed'] = 'Somebody needs a code again';
 $string['event_identity_checked'] = 'Identity checked';

@@ -40,6 +40,17 @@ Feature: Start a quiz with the code on the wall
     And I should see "The door is closed"
     And I should not see "New code in"
 
+  @javascript
+  Scenario: A door that opens again shows the code of that moment
+    Given I am on the "Midterm: beams & trusses" "quizaccess_roomcode > Wall" page logged in as lecturer
+    And I press "Open the door"
+    And the wall should show the present code of the quiz "Midterm: beams & trusses"
+    And I press "Close the door"
+    And I should see "The door is closed"
+    And the quiz "Midterm: beams & trusses" uses codes of "8" digits
+    When I press "Open the door"
+    Then the wall should show the present code of the quiz "Midterm: beams & trusses"
+
   Scenario: Open the door without JavaScript
     Given I am on the "Midterm: beams & trusses" "quizaccess_roomcode > Wall" page logged in as lecturer
     When I press "Open the door"
