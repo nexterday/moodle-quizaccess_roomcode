@@ -90,6 +90,6 @@ minute. So try it on your own server. Not tried yet: a real lecture hall with re
 
 | Version | Checks | Moodle | Licence |
 |:--|:--|:--|:--|
-| [1.0.0](CHANGELOG.md) | [Run on every change](https://github.com/nexterday/moodle-quizaccess_roomcode/actions) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| [1.0.0](CHANGELOG.md) | [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_roomcode/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_roomcode/actions/workflows/ci.yml) | 5.0 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Use at your own risk.
