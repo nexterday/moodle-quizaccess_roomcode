@@ -85,6 +85,25 @@ final class provider_test extends door_testcase {
     }
 
     /**
+     * Each column of each table is declared or is known to say nothing about a person.
+     */
+    public function test_all_columns_declared(): void {
+        global $DB;
+        $declared = [];
+        foreach (provider::get_metadata(new collection('quizaccess_roomcode'))->get_collection() as $table) {
+            $declared[$table->get_name()] = array_keys($table->get_privacy_fields());
+        }
+        $technical = ['id', 'quizid', 'timemodified', 'groupid', 'name', 'secret', 'externalid', 'state', 'timeclose', 'codehash'];
+        foreach (['entry', 'miss', 'seat', 'checked', 'exempt', 'paper', 'room'] as $name) {
+            $columns = array_keys($DB->get_columns("quizaccess_roomcode_$name"));
+            $known = [...$declared["quizaccess_roomcode_$name"], ...$technical];
+            // The room of a printed code says nothing about a person who has not used it; the entry names it then.
+            $left = array_diff($columns, $known, $name === 'paper' ? ['roomid'] : []);
+            $this->assertSame([], array_values($left), $name);
+        }
+    }
+
+    /**
      * Both people are found, and each gets the own data only.
      */
     public function test_find_and_export(): void {
