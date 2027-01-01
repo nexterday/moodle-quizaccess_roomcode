@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Without a phone a student types the digits. Who cannot do that is let in by staff: on the list on their phone Lena is missing, and the button Let in stands beside the name. Paper codes, for example 40817 55392, count once each.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="119" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 no phone</text>
+<rect x="92" y="74" width="104" height="66" rx="4" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M82 146h124" fill="none" stroke="#8c959f" stroke-width="4"/>
+<text x="144.0" y="113" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle" xml:space="preserve">913 058</text>
+<text x="144" y="174" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">typed by hand</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The digits are enough.</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve"></text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="181" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 no way to type</text>
+<text x="330" y="87" font-size="16" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Ada</text>
+<text x="400" y="87" font-size="15" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">in</text>
+<path d="M328 99h244" fill="none" stroke="#8c959f" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="330" y="121" font-size="16" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">Lena</text>
+<text x="400" y="121" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">missing</text>
+<path d="M328 133h244" fill="none" stroke="#8c959f" stroke-width="1" stroke-dasharray="2 5"/>
+<text x="330" y="155" font-size="16" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">Tom</text>
+<text x="400" y="155" font-size="15" font-weight="400" fill="#59636e" text-anchor="start" xml:space="preserve">in</text>
+<path d="M328 167h244" fill="none" stroke="#8c959f" stroke-width="1" stroke-dasharray="2 5"/>
+<rect x="498" y="100" width="74" height="28" rx="5" fill="#0f766e"/>
+<text x="535" y="119" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" xml:space="preserve">Let in</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Staff press a button on</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">their phone.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="160" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 no projector</text>
+<rect x="656" y="78" width="200" height="74" fill="none" stroke="#8c959f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="756" y="112" font-size="20" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">40817 55392</text>
+<text x="756" y="138" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">counts once</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">Printed before the exam,</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">for one person each.</text>
+</g>
+</svg>

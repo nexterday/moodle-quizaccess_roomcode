@@ -101,6 +101,8 @@ class quizaccess_roomcode extends access_rule_base {
             'maxlength' => 40,
             'autocomplete' => 'off',
             'inputmode' => 'numeric',
+            // An attribute, because Moodle turns directions in a style sheet round for languages that are read from the right.
+            'dir' => 'ltr',
             'class' => 'roomcode-field',
         ]);
         $mform->setType('roomcode_code', PARAM_RAW_TRIMMED);

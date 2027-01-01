@@ -76,7 +76,13 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
 - [ ] **TP-57** Student opens the address of the wall or calls its web service. "No permission" on both. *Automatic: wall_test.*
 - [ ] **TP-58** Staff of group 1 with separate groups. Only HG E 7 is offered; the number of another room in the address is
   refused. Staff in no group get a text that says why there is no room. *Automatic: wall_test.*
-- [ ] **TP-59** Two languages installed. The wall in German, while the other pages of the lecturer stay English.
+- [ ] **TP-59** Two languages installed. The wall in German, while the other pages of the lecturer stay English, also after the wall
+  was open for a while. *Automatic in part: wall_test.*
+- [ ] **TP-63** Wall and code field in a language that is read from the right, such as Arabic. The digits keep their order: compare
+  them with the wall in English, and start with what is shown.
+- [ ] **TP-64** Open the door, close it, open it again. The wall shows the code of that moment, not the one from before.
+  *Automatic: wall.feature.*
+- [ ] **TP-65** From start to end in Firefox, in Safari on an iPhone and in Chrome: wall, wrong code, right code, scan for a laptop.
 
 ## Scan
 
@@ -163,6 +169,7 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
 - [ ] **TP-120** Take the wall off the network for two minutes. It goes on changing the code, the codes count, and it says that
   there is no connection. After that it goes on by itself.
 - [ ] **TP-121** The same for five minutes. After about two minutes the wall shows no code any more and says what to do.
+  When the network is back, the code on the wall is the one that counts.
 
 ## Settings
 
@@ -188,14 +195,19 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
   question, and every attempt has exactly one entry. Limit for a pass: nobody is refused, and nobody waits longer than three
   seconds. `php .../tests/trial/load.php --quiz=<id>`
 
-| Measured, version 0.1.0, 1 January 2027 | Moodle 5.3, PostgreSQL | Moodle 5.0, MariaDB |
+| Measured, version 1.0.0, 1 January 2027 | Moodle 5.3, PostgreSQL | Moodle 5.0, MariaDB |
 | :--- | :--- | :--- |
 | Students let in | 400 of 400 | 400 of 400 |
-| From the click to the first question, half of them | 0.24 s | 0.18 s |
-| 95 % | 0.32 s | 0.61 s |
-| Longest | 0.43 s | 0.91 s |
+| From the click to the first question, half of them | 0.72 s | 0.34 s |
+| 95 % | 1.65 s | 1.03 s |
+| Longest | 2.44 s | 1.74 s |
 
-One computer with ten processor cores ran the web server, the database and the 400 browsers together.
+One computer with ten processor cores ran the web server, the database and the 400 browsers together, beside other work. An earlier
+run on 5.3, with the computer overloaded, let in only 263 of 400: pages took 40 seconds, longer than many codes count.
+
+- [ ] **TP-41** The same with ten people and real devices, which is enough for most changes: lecturer at the projector, one member of
+  staff with a phone, eight students. Three type the code, three scan for their laptop, one takes the quiz on the phone, one is let in
+  by hand. At the end the list has eight rows, with the right way in each.
 
 ## Tracing a fault
 

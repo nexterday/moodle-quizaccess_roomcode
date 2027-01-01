@@ -96,6 +96,35 @@ class behat_quizaccess_roomcode extends behat_base {
     }
 
     /**
+     * Changes the length of the code, as the form of the quiz does.
+     *
+     * @Given the quiz :name uses codes of :length digits
+     * @param string $name
+     * @param int $length
+     */
+    public function the_quiz_uses_codes_of(string $name, int $length): void {
+        settings::save($this->quiz($name)->id, ['codelength' => $length]);
+    }
+
+    /**
+     * The digits on the wall are the ones that count at this moment.
+     *
+     * @Then the wall should show the present code of the quiz :name
+     * @param string $name
+     */
+    public function the_wall_shows_the_present_code(string $name): void {
+        $this->spin(function () use ($name) {
+            $digits = preg_replace('/\D/', '', $this->find('css', '[data-region="digits"]')->getText());
+            $code = $this->code($name)[1];
+            if ($digits !== $code) {
+                $message = "The wall shows $digits, but $code counts";
+                throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+            }
+            return true;
+        });
+    }
+
+    /**
      * Types the code that is on the wall at this moment.
      *
      * @When I type the code of the quiz :name

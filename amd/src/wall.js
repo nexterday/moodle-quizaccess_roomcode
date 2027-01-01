@@ -54,6 +54,22 @@ export const init = () => {
     let timer = null;
     let failures = 0;
     let round = 0;
+    let problem = '';
+
+    /**
+     * Says what is wrong, or nothing.
+     *
+     * @param {String} kind
+     */
+    const note = (kind) => {
+        problem = kind;
+        // Without a code the large text says already that the connection is lost, and "the codes still count" would be wrong.
+        const silent = !kind || (kind === 'offline' && wall.dataset.lost === '1');
+        const text = silent ? '' : region('note').dataset[kind];
+        if (region('note').textContent !== text) {
+            region('note').textContent = text;
+        }
+    };
 
     /**
      * Shows a part anew while the old one fades out above it.
@@ -119,14 +135,14 @@ export const init = () => {
         wall.dataset.open = state.open && !lost ? 1 : 0;
         wall.dataset.lost = lost ? 1 : 0;
         region('lost').hidden = !lost;
+        note(problem);
         if (!code) {
             shown = null;
             return;
         }
+        // After a closed door or an outage nothing is shown, so the code of this moment has to be drawn at once.
         if (shown !== code.from + state.key) {
-            if (shown !== null || failures) {
-                show(code);
-            }
+            show(code);
             shown = code.from + state.key;
         }
         const left = code.from + state.period - now;
@@ -157,22 +173,11 @@ export const init = () => {
         region('of').textContent = wall.dataset.of.replace('%s', answer.all);
         region('closes').textContent = answer.closes;
         region('shut').textContent = answer.waiting ? region('shut').dataset.waiting : region('shut').dataset.closed;
+        // The server has drawn the first code into the page already.
         if (first && codes.length) {
             shown = codes[0].from + state.key;
         }
         tick();
-    };
-
-    /**
-     * Says what is wrong, or nothing.
-     *
-     * @param {String} kind
-     */
-    const note = (kind) => {
-        const text = kind ? region('note').dataset[kind] : '';
-        if (region('note').textContent !== text) {
-            region('note').textContent = text;
-        }
     };
 
     /**
@@ -188,6 +193,7 @@ export const init = () => {
                 roomid: wall.dataset.room,
                 after: codes.length ? codes[codes.length - 1].from : 0,
                 key: state.key,
+                lang: wall.dataset.lang,
             });
             if (mine !== round) {
                 return;
