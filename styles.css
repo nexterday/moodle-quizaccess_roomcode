@@ -1,0 +1,312 @@
+/*
+This file is part of Moodle - https://moodle.org/
+
+Moodle is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Moodle is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+Styles of Quiz room code.
+
+@package    quizaccess_roomcode
+@copyright  2027 Nexterday {@link https://github.com/nexterday}
+@author     Nexterday
+@license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+*/
+.roomcode {
+    --rc-ground: var(--bs-body-bg, #fff);
+    --rc-ink: var(--bs-body-color, #1d2125);
+    --rc-soft: var(--bs-secondary-color, #495057);
+    --rc-line: var(--bs-border-color, #dee2e6);
+    --rc-accent: #3b3db8;
+    --rc-accent-soft: #e9e9fb;
+    --rc-late: #9a3b00;
+    --rc-late-soft: #fdeee2;
+}
+
+[data-bs-theme="dark"] .roomcode {
+    --rc-accent: #b4b5ff;
+    --rc-accent-soft: #2b2c54;
+    --rc-late: #ffb684;
+    --rc-late-soft: #47260f;
+}
+
+/* The wall fills the window. All sizes follow the window, so that it looks the same on each projector. */
+.roomcode-wall {
+    --rc-size: 1;
+    --rc-height: 100vh;
+    --rc-title: clamp(1.25rem, 3.4vmin, 3.5rem);
+    --rc-small: clamp(1rem, 2.4vmin, 2.25rem);
+    --rc-line-size: clamp(1.125rem, 3.4vmin, 3.25rem);
+    --rc-how: clamp(1rem, 2.8vmin, 2.75rem);
+    --rc-big: clamp(1.75rem, 8vmin, 7rem);
+    /* The digits take the width that the QR code leaves. */
+    --rc-qr: min(calc(58vmin * var(--rc-size)), 64vh, 44vw);
+    --rc-side: calc(100vw - 13vmin - var(--rc-qr));
+    background: var(--rc-ground);
+    color: var(--rc-ink);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2vmin;
+    min-height: var(--rc-height);
+    padding: 3vmin 4vmin;
+}
+
+@supports (height: 100dvh) {
+    .roomcode-wall {
+        --rc-height: 100dvh;
+    }
+}
+
+.roomcode-wall[data-display="2"] {
+    --rc-side: calc(100vw - 8vmin);
+}
+
+.roomcode-wall:fullscreen {
+    overflow: auto;
+}
+
+.roomcode-head {
+    align-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.roomcode-wall .roomcode-room {
+    font-size: var(--rc-title);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.roomcode-quiz {
+    color: var(--rc-soft);
+    font-size: var(--rc-small);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.roomcode-tools {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.roomcode-main {
+    align-items: center;
+    display: grid;
+    gap: 5vmin;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-content: center;
+}
+
+/* Scanners need dark modules on a light ground and a light margin, also in the dark. */
+.roomcode-qr {
+    background: #fff;
+    border: 1px solid var(--rc-line);
+    border-radius: 2vmin;
+    color: #000;
+    height: var(--rc-qr);
+    width: var(--rc-qr);
+    padding: 2.5vmin;
+}
+
+.roomcode-qr svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.roomcode-side {
+    min-width: 0;
+    text-align: center;
+}
+
+/* Digits stay left to right in every language. */
+.roomcode-digits {
+    --rc-share: .265;
+    --rc-digits: min(calc(var(--rc-side) * var(--rc-share) * var(--rc-size)), calc(var(--rc-side) * var(--rc-share) * 1.05), 42vh);
+    direction: ltr;
+    display: flex;
+    font-size: var(--rc-digits);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    gap: .22em;
+    justify-content: center;
+    letter-spacing: .01em;
+    line-height: 1;
+    margin: 0;
+}
+
+/* Eight digits need more room than six, four need less. */
+.roomcode-digits[data-length="8"] {
+    --rc-share: .2;
+}
+
+.roomcode-digits[data-length="4"] {
+    --rc-share: .36;
+}
+
+.roomcode-state {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--rc-line-size);
+    gap: 1.5vmin 5vmin;
+    justify-content: center;
+    line-height: 1.3;
+    margin-top: 5vmin;
+}
+
+.roomcode-next,
+.roomcode-count {
+    align-items: center;
+    display: flex;
+    gap: .6em;
+}
+
+.roomcode-count strong {
+    font-size: 1.5em;
+    font-variant-numeric: tabular-nums;
+}
+
+.roomcode-ring {
+    height: 2.4em;
+    transform: rotate(-90deg);
+    width: 2.4em;
+}
+
+.roomcode-ring circle {
+    fill: none;
+    stroke: var(--rc-accent-soft);
+    stroke-width: 12;
+}
+
+.roomcode-ring circle + circle {
+    stroke: var(--rc-accent);
+    stroke-dasharray: 326.7;
+    stroke-linecap: round;
+}
+
+.roomcode-how {
+    color: var(--rc-soft);
+    font-size: var(--rc-how);
+    line-height: 1.35;
+    margin: 0;
+    text-align: center;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .roomcode-main {
+        align-content: center;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    .roomcode-side {
+        width: 100%;
+    }
+
+    .roomcode-wall {
+        --rc-qr: min(calc(74vw * var(--rc-size)), calc(40vh * var(--rc-size)), 88vw);
+        --rc-side: calc(100vw - 8vmin);
+    }
+}
+
+/* Open, closed, or without a connection for too long: one of the three is in view. */
+.roomcode-wall[data-open="0"] .roomcode-ifopen,
+.roomcode-wall[data-open="1"] .roomcode-ifclosed,
+.roomcode-wall[data-lost="1"] .roomcode-ifclosed,
+.roomcode-wall [hidden] {
+    display: none;
+}
+
+.roomcode-shut {
+    align-content: center;
+    display: grid;
+    gap: 4vmin;
+    justify-items: center;
+    text-align: center;
+}
+
+.roomcode-big {
+    font-size: var(--rc-big);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+    max-width: 22em;
+}
+
+.roomcode-note {
+    color: var(--rc-late);
+    font-size: var(--rc-small);
+    font-weight: 600;
+    margin: 0;
+    min-height: 1.5em;
+    text-align: center;
+}
+
+.roomcode-old {
+    pointer-events: none;
+    position: absolute;
+}
+
+.roomcode-main,
+.roomcode-stack {
+    position: relative;
+}
+
+.roomcode-tools {
+    transition: opacity .2s;
+}
+
+.roomcode-idle {
+    cursor: none;
+}
+
+.roomcode-idle .roomcode-tools {
+    opacity: 0;
+}
+
+.roomcode-page,
+.roomcode-page #page,
+.roomcode-page .embedded-main {
+    margin: 0;
+    padding: 0;
+}
+
+.roomcode-choose {
+    max-width: 30rem;
+}
+
+/* The field of the student: as easy to read as the wall. */
+input.form-control.roomcode-field {
+    direction: ltr;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .1em;
+    max-width: 12em;
+}
+
+.roomcode-message {
+    font-size: 1.0625rem;
+    margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roomcode-tools {
+        transition: none;
+    }
+}

@@ -1,0 +1,140 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_roomcode/wall
+
+    The wall. Everything a student needs is text or drawing; the buttons are for staff.
+
+    @package    quizaccess_roomcode
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * state - first answer of the web service get_wall, as JSON
+    * name, quiz - escaped already
+    * open, waiting, closes - door
+    * digits, length, size, path - present code
+    * in, all - people
+    * languages - each with name, url, lang, current
+
+    Example context (json):
+    {
+        "cmid": 5, "display": 0, "roomid": 2, "name": "HG E 7", "quiz": "Midterm: beams and trusses", "action": "#", "sesskey": "x",
+        "canopen": true, "state": "{}", "open": true, "waiting": false, "closes": "The door closes at 10:15.",
+        "hasdigits": true, "hasqr": true, "digits": [{"part": "482"}, {"part": "913"}], "length": 6,
+        "size": 3, "path": "M0 0h3v1h-3z", "in": 87, "all": 135, "how": "Scan the picture with your phone.",
+        "haslanguages": true, "languages": [{"name": "English", "url": "#", "lang": "en", "current": true}], "back": "#"
+    }
+}}
+<div class="roomcode roomcode-wall" data-region="roomcode-wall" data-cmid="{{cmid}}" data-room="{{roomid}}" data-state="{{state}}"
+    data-display="{{display}}" data-open="{{#open}}1{{/open}}{{^open}}0{{/open}}"
+    data-next="{{#str}}newcodein, quizaccess_roomcode, %s{{/str}}"
+    data-of="{{#str}}ofarein, quizaccess_roomcode, %s{{/str}}">
+    <header class="roomcode-head">
+        <div>
+            <h1 class="roomcode-room">{{#name}}{{{name}}}{{/name}}{{^name}}{{{quiz}}}{{/name}}</h1>
+            {{#name}}<p class="roomcode-quiz">{{{quiz}}}</p>{{/name}}
+        </div>
+        <div class="roomcode-tools" data-region="tools">
+            {{#canopen}}
+                <form method="post" action="{{action}}" data-action="door" data-door="0" class="roomcode-ifopen">
+                    <input type="hidden" name="sesskey" value="{{sesskey}}">
+                    <input type="hidden" name="door" value="0">
+                    <button type="submit" class="btn btn-outline-secondary">{{#str}}closedoor, quizaccess_roomcode{{/str}}</button>
+                </form>
+            {{/canopen}}
+            <div class="btn-group" role="group" aria-label="{{#str}}size, quizaccess_roomcode{{/str}}" data-region="size" hidden>
+                <button type="button" class="btn btn-outline-secondary" data-action="smaller"
+                    aria-label="{{#str}}smaller, quizaccess_roomcode{{/str}}"><span aria-hidden="true">A&minus;</span></button>
+                <button type="button" class="btn btn-outline-secondary" data-action="larger"
+                    aria-label="{{#str}}larger, quizaccess_roomcode{{/str}}"><span aria-hidden="true">A+</span></button>
+            </div>
+            {{#haslanguages}}
+                <div class="dropdown">
+                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">{{#str}}language{{/str}}</button>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        {{#languages}}
+                            <a class="dropdown-item" href="{{url}}" lang="{{lang}}"
+                                {{#current}}aria-current="true"{{/current}}>{{name}}</a>
+                        {{/languages}}
+                    </div>
+                </div>
+            {{/haslanguages}}
+            <button type="button" class="btn btn-outline-secondary" data-action="fullscreen" hidden>
+                {{#str}}fullscreen, quizaccess_roomcode{{/str}}
+            </button>
+            <a class="btn btn-outline-secondary" href="{{back}}">{{#str}}backtoquiz, quizaccess_roomcode{{/str}}</a>
+        </div>
+    </header>
+
+    <div class="roomcode-main roomcode-ifopen" data-region="code">
+        {{#hasqr}}
+            <div class="roomcode-qr" data-region="qr">
+                <svg viewBox="0 0 {{size}} {{size}}" shape-rendering="crispEdges" role="img"
+                    aria-label="{{#str}}qrlabel, quizaccess_roomcode{{/str}}"><path d="{{path}}" fill="currentColor"/></svg>
+            </div>
+        {{/hasqr}}
+        <div class="roomcode-side">
+            {{#hasdigits}}
+                <div class="roomcode-stack">
+                    <p class="roomcode-digits" data-region="digits" data-length="{{length}}">{{#digits}}<span>{{part}}</span> {{/digits}}</p>
+                </div>
+            {{/hasdigits}}
+            <div class="roomcode-state">
+                <div class="roomcode-next" data-region="next" hidden>
+                    <svg class="roomcode-ring" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="52"/>
+                        <circle cx="60" cy="60" r="52" data-region="ring"/>
+                    </svg>
+                    <span data-region="seconds"></span>
+                </div>
+                <div class="roomcode-count"><strong data-region="in">{{in}}</strong>
+                    <span data-region="of">{{#str}}ofarein, quizaccess_roomcode, {{all}}{{/str}}</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="roomcode-shut roomcode-ifclosed">
+        <p class="roomcode-big" data-region="shut" data-waiting="{{#str}}doornotopen, quizaccess_roomcode{{/str}}"
+            data-closed="{{#str}}doorisclosed, quizaccess_roomcode{{/str}}">{{#waiting}}{{#str}}doornotopen, quizaccess_roomcode{{/str}}{{/waiting}}{{^waiting}}{{#str}}doorisclosed, quizaccess_roomcode{{/str}}{{/waiting}}</p>
+        {{#canopen}}
+            <form method="post" action="{{action}}" data-action="door" data-door="1">
+                <input type="hidden" name="sesskey" value="{{sesskey}}">
+                <input type="hidden" name="door" value="1">
+                <button type="submit" class="btn btn-primary btn-lg">{{#str}}opendoor, quizaccess_roomcode{{/str}}</button>
+            </form>
+        {{/canopen}}
+        {{^canopen}}
+            <p class="roomcode-how">{{#str}}askforopening, quizaccess_roomcode{{/str}}</p>
+        {{/canopen}}
+    </div>
+
+    <div class="roomcode-shut" data-region="lost" hidden>
+        <p class="roomcode-big">{{#str}}walllost, quizaccess_roomcode{{/str}}</p>
+        <p class="roomcode-how">{{#str}}walllost_how, quizaccess_roomcode{{/str}}</p>
+    </div>
+
+    <footer>
+        <p class="roomcode-how roomcode-ifopen" data-region="how">{{how}} <span data-region="closes">{{closes}}</span></p>
+        <p class="roomcode-note" role="status" data-region="note"
+            data-offline="{{#str}}note_offline, quizaccess_roomcode{{/str}}"
+            data-login="{{#str}}note_login, quizaccess_roomcode{{/str}}"
+            data-refused="{{#str}}note_refused, quizaccess_roomcode{{/str}}"></p>
+    </footer>
+</div>
