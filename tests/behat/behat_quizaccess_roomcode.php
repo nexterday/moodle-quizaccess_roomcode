@@ -28,6 +28,7 @@
 require_once(__DIR__ . '/../../../../../../lib/behat/behat_base.php');
 
 use quizaccess_roomcode\local\code;
+use quizaccess_roomcode\local\gate;
 use quizaccess_roomcode\local\rooms;
 use quizaccess_roomcode\local\settings;
 
@@ -78,16 +79,52 @@ class behat_quizaccess_roomcode extends behat_base {
     }
 
     /**
+     * The code of the first room at this moment.
+     *
+     * @param string $name name of the quiz
+     * @return array room id and code
+     */
+    private function code(string $name): array {
+        $quiz = $this->quiz($name);
+        $settings = settings::load($quiz->id);
+        $rooms = rooms::all($quiz->id);
+        $room = reset($rooms);
+        return [$room->id, code::at($room, code::step(time(), $settings->period), settings::length($settings, count($rooms)))];
+    }
+
+    /**
      * Types the code that is on the wall at this moment.
      *
      * @When I type the code of the quiz :name
      * @param string $name
      */
     public function i_type_the_code(string $name): void {
-        $quiz = $this->quiz($name);
-        $settings = settings::load($quiz->id);
-        $rooms = rooms::all($quiz->id);
-        $code = code::at(reset($rooms), code::step(time(), $settings->period), settings::length($settings, count($rooms)));
-        $this->execute('behat_forms::i_set_the_field_to', [get_string('codefromwall', 'quizaccess_roomcode'), $code]);
+        $field = get_string('codefromwall', 'quizaccess_roomcode');
+        $this->execute('behat_forms::i_set_the_field_to', [$field, $this->code($name)[1]]);
+    }
+
+    /**
+     * Opens the address in the QR code.
+     *
+     * @When I scan the code of the quiz :name
+     * @param string $name
+     */
+    public function i_scan_the_code(string $name): void {
+        [$roomid, $code] = $this->code($name);
+        $url = new moodle_url('/mod/quiz/accessrule/roomcode/enter.php', ['r' => $roomid, 'c' => $code]);
+        $this->getSession()->visit($this->locate_path($url->out_as_local_url(false)));
+    }
+
+    /**
+     * Somebody scans the code with another device.
+     *
+     * @When the student :username has scanned the code of the quiz :name
+     * @param string $username
+     * @param string $name
+     */
+    public function the_student_has_scanned(string $username, string $name): void {
+        $userid = (int)core_user::get_user_by_username($username)->id;
+        $quiz = mod_quiz\quiz_settings::create($this->quiz($name)->id, $userid)->get_quiz();
+        (new gate($quiz, $userid))->enter($this->code($name)[1], time(), gate::SCANNED);
     }
 }

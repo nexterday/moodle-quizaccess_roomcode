@@ -193,11 +193,13 @@ class gate {
      *
      * @param string $input what was typed
      * @param int $now
+     * @param int $way TYPED or SCANNED
+     * @param int|null $codetime moment by which the code is judged, if that is not now
      * @return string|null text for the person if the code does not count, null if the person is in
      */
-    public function enter(string $input, int $now): ?string {
+    public function enter(string $input, int $now, int $way = self::TYPED, ?int $codetime = null): ?string {
         $input = preg_replace('/[\s\-.]+/u', '', \core_text::substr(fix_utf8($input), 0, self::MAX_INPUT)) ?? '';
-        return self::locked("entry:{$this->quiz->id}:{$this->userid}", function () use ($input, $now) {
+        return self::locked("entry:{$this->quiz->id}:{$this->userid}", function () use ($input, $now, $way, $codetime) {
             if ($this->free_entry($now)) {
                 return null;
             }
@@ -207,7 +209,7 @@ class gate {
             if ($wait = misses::wait($this->quiz->id, $this->userid, $now)) {
                 return get_string('pleasewait', 'quizaccess_roomcode', $wait);
             }
-            $error = $this->try_digits($input, $now);
+            $error = $this->try_digits($input, $now, $way, $codetime ?? $now);
             if ($error === null) {
                 misses::clear($this->quiz->id, $this->userid);
             }
@@ -220,24 +222,26 @@ class gate {
      *
      * @param string $input
      * @param int $now
+     * @param int $way
+     * @param int $codetime
      * @return string|null text if nothing fits
      */
-    private function try_digits(string $input, int $now): ?string {
+    private function try_digits(string $input, int $now, int $way, int $codetime): ?string {
         $rooms = rooms::all($this->quiz->id);
-        $open = array_filter($rooms, fn($room) => rooms::is_open($room, $now));
+        $open = array_filter($rooms, fn($room) => rooms::is_open($room, $codetime));
         $mine = rooms::for_user($rooms, $this->userid);
         if (!$mine) {
             return get_string('noroom', 'quizaccess_roomcode');
         }
         $length = settings::length($this->settings, count($rooms));
         // The own room first, so that a chance match with another room can never send somebody away.
-        $found = $this->match(array_intersect_key($open, $mine), $input, $now, $length);
+        $found = $this->match(array_intersect_key($open, $mine), $input, $codetime, $length);
         if ($found) {
-            $this->add_entry(self::TYPED, $found->id, $now);
+            $this->add_entry($way, $found->id, $now);
             return null;
         }
         // A right code of a wrong room is no guess and costs no try.
-        if ($this->match(array_diff_key($open, $mine), $input, $now, $length)) {
+        if ($this->match(array_diff_key($open, $mine), $input, $codetime, $length)) {
             $names = self::names($mine);
             return $names === '' ? get_string('otherroomplain', 'quizaccess_roomcode')
                 : get_string('otherroom', 'quizaccess_roomcode', $names);
@@ -288,9 +292,11 @@ class gate {
      * @param int $way
      * @param int $roomid
      * @param int $now
+     * @param int $createdby member of staff, if the person was let in by hand
+     * @param string|null $reason
      * @return \stdClass
      */
-    private function add_entry(int $way, int $roomid, int $now): \stdClass {
+    private function add_entry(int $way, int $roomid, int $now, int $createdby = 0, ?string $reason = null): \stdClass {
         global $DB;
         $entry = (object)[
             'quizid' => $this->quiz->id,
@@ -300,8 +306,8 @@ class gate {
             'attemptid' => 0,
             'timecreated' => $now,
             'timeused' => 0,
-            'createdby' => 0,
-            'reason' => null,
+            'createdby' => $createdby,
+            'reason' => $reason,
         ];
         $entry->id = $DB->insert_record(self::TABLE, $entry);
         \quizaccess_roomcode\event\student_entered::create([
@@ -311,6 +317,67 @@ class gate {
             'other' => ['roomid' => $roomid, 'way' => $way],
         ])->trigger();
         return $entry;
+    }
+
+    /**
+     * Lets the person in without a code.
+     *
+     * @param int $roomid
+     * @param int $staffid
+     * @param string $reason
+     * @param int $now
+     */
+    public function let_in(int $roomid, int $staffid, string $reason, int $now): void {
+        global $DB;
+        self::locked("entry:{$this->quiz->id}:{$this->userid}", function () use ($roomid, $staffid, $reason, $now, $DB) {
+            // Two members of staff may help the same person. One entry is enough, with the longer time and the later reason.
+            $free = $this->free_entry($now);
+            if ($free) {
+                $DB->delete_records(self::TABLE, ['id' => $free->id, 'timeused' => 0]);
+            }
+            $this->add_entry(self::BYHAND, $roomid, $now, $staffid, \core_text::substr($reason, 0, 255));
+            misses::clear($this->quiz->id, $this->userid);
+        });
+    }
+
+    /**
+     * Whether the person could start now: with a free entry, or because no code is needed.
+     *
+     * @param int $now
+     * @return bool
+     */
+    public function is_in(int $now): bool {
+        return $this->free_entry($now) || $this->is_exempt();
+    }
+
+    /**
+     * Notes that the person has the start form open on this computer and waits for the phone.
+     */
+    public function wait_here(): void {
+        \cache::make('quizaccess_roomcode', 'waiting')->set("{$this->quiz->id}_{$this->userid}", time());
+    }
+
+    /**
+     * Whether another computer of the person waits. Only a hint for the order of two buttons.
+     *
+     * @return bool
+     */
+    public function waits_elsewhere(): bool {
+        return (bool)\cache::make('quizaccess_roomcode', 'waiting')->get("{$this->quiz->id}_{$this->userid}");
+    }
+
+    /**
+     * Lets a running attempt of the person go on in this session, if it was asked for a code again.
+     *
+     * @param int $now
+     */
+    public function resume_running(int $now): void {
+        global $DB;
+        $conditions = ['quiz' => $this->quiz->id, 'userid' => $this->userid, 'state' => quiz_attempt::IN_PROGRESS, 'preview' => 0];
+        $attemptid = (int)$DB->get_field('quiz_attempts', 'id', $conditions);
+        if ($attemptid && $this->needs_code($attemptid, $now)) {
+            $this->resume($attemptid, $now);
+        }
     }
 
     /**

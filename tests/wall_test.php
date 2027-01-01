@@ -82,7 +82,9 @@ final class wall_test extends door_testcase {
 
         // The next question sends only what is new, unless the settings have changed.
         $last = $answer['codes'][4]['from'];
-        $this->assertCount(0, $this->call(get_wall::class, [$this->quiz->cmid, $room->id, $last, $answer['key']])['codes']);
+        // One may be new, if the code changes while this test runs.
+        $new = $this->call(get_wall::class, [$this->quiz->cmid, $room->id, $last, $answer['key']])['codes'];
+        $this->assertContains(array_column($new, 'from'), [[], [$last + 30]]);
         settings::save($this->quiz->id, ['codelength' => 8]);
         $changed = $this->call(get_wall::class, [$this->quiz->cmid, $room->id, $last, $answer['key']]);
         $this->assertCount(5, $changed['codes']);

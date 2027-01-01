@@ -78,6 +78,28 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
   refused. Staff in no group get a text that says why there is no room. *Automatic: wall_test.*
 - [ ] **TP-59** Two languages installed. The wall in German, while the other pages of the lecturer stay English.
 
+## Scan
+
+- [ ] **TP-70** Scan with the phone, not logged in, and take a minute for the login. The code of the moment of the scan counts.
+  Press "Take the quiz on this device": the quiz opens. *Automatic: scan.feature, scan_test.*
+- [ ] **TP-71** Laptop: "Attempt quiz", "Use my phone to scan". Scan with the phone. The phone offers "Open the quiz on my
+  computer" first. Within three seconds the laptop says "You are in"; one click starts the quiz. *Automatic: scan.feature.*
+- [ ] **TP-72** Scan twice, or scan again after "You are in". The second scan does no harm and uses nothing up.
+- [ ] **TP-73** Send the address behind the QR code in a chat. The preview of the chat lets nobody in: it takes one tap.
+- [ ] **TP-74** Open yesterday's address. "Please scan the code on the wall once more." *Automatic in part: scan_test.*
+- [ ] **TP-75** Laptop waits for the phone; take it off the network for a minute, then back. It says so and goes on by itself. End
+  the session in another tab: it asks to reload the page.
+- [ ] **TP-76** Shared phone: "Not you?" logs the other person out.
+
+## Help by staff
+
+- [ ] **TP-80** "Let somebody in" for somebody without a camera. The student starts without a code within 30 minutes.
+  *Automatic: scan.feature.*
+- [ ] **TP-81** "Something else" without a note is refused. *Automatic: scan.feature.*
+- [ ] **TP-82** Staff of group 1 with separate groups find only the students of group 1. Without the right "exempt" the page says
+  "no permission".
+- [ ] **TP-83** Student with five wrong codes who has to wait: letting in by hand ends the wait. *Automatic: scan_test.*
+
 ## Settings
 
 - [ ] **TP-60** Each preset once: choose it, change one value, save, open the wall. *Automatic in part: wall.feature.*

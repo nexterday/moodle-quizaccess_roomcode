@@ -26,6 +26,14 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    'quizaccess_roomcode_get_status' => [
+        'classname' => \quizaccess_roomcode\external\get_status::class,
+        'description' => 'Whether the person who asks can start the quiz now',
+        'type' => 'read',
+        'ajax' => true,
+        'readonlysession' => true,
+        'capabilities' => 'mod/quiz:attempt',
+    ],
     'quizaccess_roomcode_get_wall' => [
         'classname' => \quizaccess_roomcode\external\get_wall::class,
         'description' => 'The next codes of a room, for the wall',
