@@ -41,7 +41,8 @@ class roster {
         $cmid = (int)$access->context->instanceid;
         $rooms = $access->visible_rooms();
         $several = count($access->rooms) > 1;
-        $users = people::expected($access, people::name_fields());
+        $identity = (bool)$access->settings->identity;
+        $users = people::expected($access, people::name_fields($identity));
         $entries = people::entries($access, $now);
         $exempt = exemptions::userids($access->settings->quizid);
         $number = people::shows_number($access);
@@ -49,8 +50,10 @@ class roster {
         \core_collator::asort($names);
 
         $texts = ['missing' => '', 'exempt' => get_string('needsnocode', 'quizaccess_roomcode')];
+        $checked = $identity ? identity::checked($access->settings->quizid) : [];
+        $pictures = $identity ? identity::pictures($users) : [];
         $people = [];
-        $totals = ['missing' => 0, 'in' => 0, 'exempt' => 0];
+        $totals = ['missing' => 0, 'in' => 0, 'exempt' => 0, 'unchecked' => 0];
         foreach ($names as $userid => $name) {
             $entry = $entries[$userid] ?? null;
             $where = $entry ? (int)$entry->roomid : $users[$userid]->roomid;
@@ -59,6 +62,8 @@ class roster {
             }
             $state = $entry ? 'in' : (isset($exempt[$userid]) ? 'exempt' : 'missing');
             $totals[$state]++;
+            $unchecked = $identity && $state === 'in' && !isset($checked[$userid]);
+            $totals['unchecked'] += (int)$unchecked;
             $people[] = [
                 'id' => $userid,
                 'name' => $name,
@@ -67,11 +72,16 @@ class roster {
                 'state' => $state,
                 'text' => $entry ? self::entry_text($entry) : $texts[$state],
                 'missing' => $state === 'missing',
+                'picture' => $pictures[$userid] ?? '',
+                'cancheck' => $identity && $state === 'in',
+                'checked' => isset($checked[$userid]),
+                'unchecked' => $unchecked,
                 'letin' => page::url('letin', $cmid, ['user' => $userid, 'room' => $roomid])->out(false),
             ];
         }
         return [
             'people' => $people,
+            'identity' => $identity,
             'canopen' => $access->can_open(),
             'rooms' => self::doors($access, $roomid ? [$rooms[$roomid]] : $rooms, $now),
         ] + $totals + ['all' => count($people), 'expected' => $totals['missing'] + $totals['in']];

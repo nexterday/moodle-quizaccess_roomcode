@@ -26,20 +26,22 @@
 
     Context variables required for this template:
     * rooms - id, name (escaped already), open, text
-    * people - id, name, number, room (escaped already), state, text, missing, letin
-    * canopen, sesskey, missing, in, all, expected
+    * people - id, name, number, room (escaped already), state, text, missing, letin,
+  picture, cancheck, checked, unchecked
+    * canopen, sesskey, missing, in, all, expected, unchecked
 
     Example context (json):
     {
-        "canopen": true, "sesskey": "x", "missing": 1, "in": 1, "all": 2, "expected": 2,
+        "canopen": true, "sesskey": "x", "missing": 1, "in": 1, "unchecked": 1, "all": 2, "expected": 2,
         "rooms": [{"id": 1, "name": "HG E 7", "open": true, "text": "The door is open"}],
         "people": [
             {"id": 3, "name": "Lena Keller", "number": "27-001", "room": "HG E 7", "state": "missing", "missing": true, "letin": "#"},
-            {"id": 4, "name": "Marco O'Neill", "number": "27-002", "room": "HG E 7", "state": "in", "text": "09:03, scanned"}
+            {"id": 4, "name": "Marco O'Neill", "number": "27-002", "room": "HG E 7", "state": "in", "text": "09:03, scanned",
+         "picture": "https://example.com/p.png", "cancheck": true, "unchecked": true}
         ]
     }
 }}
-<div data-region="list" data-missing="{{missing}}" data-in="{{in}}" data-all="{{all}}">
+<div data-region="list" data-missing="{{missing}}" data-in="{{in}}" data-all="{{all}}" data-unchecked="{{unchecked}}">
     <p class="roomcode-total"><strong>{{in}}</strong> {{#str}}ofarein, quizaccess_roomcode, {{expected}}{{/str}}</p>
     <ul class="roomcode-doors">
         {{#rooms}}
@@ -59,10 +61,22 @@
     </ul>
     <ul class="roomcode-people">
         {{#people}}
-            <li data-state="{{state}}">
-                <span class="roomcode-person"><strong>{{name}}</strong>
+            <li data-state="{{state}}" {{#unchecked}}data-unchecked="1"{{/unchecked}}>
+                {{#picture}}<img src="{{picture}}" alt="" width="64" height="64" loading="lazy">{{/picture}}
+                <div class="roomcode-who"><span class="roomcode-person"><strong>{{name}}</strong>
                     <span class="roomcode-soft">{{number}}{{#room}} {{{room}}}{{/room}}</span></span>
-                {{#text}}<span class="roomcode-mark">{{text}}</span>{{/text}}
+                    {{#text}}<span class="roomcode-mark">{{text}}</span>{{/text}}</div>
+                {{#cancheck}}
+                    {{#canopen}}
+                        <form method="post" data-action="check">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <input type="hidden" name="check" value="{{id}}">
+                            <input type="hidden" name="checked" value="{{#checked}}0{{/checked}}{{^checked}}1{{/checked}}">
+                            <button type="submit" class="btn {{#checked}}btn-primary{{/checked}}{{^checked}}btn-outline-primary{{/checked}}"
+                                aria-pressed="{{#checked}}true{{/checked}}{{^checked}}false{{/checked}}" data-focus="check{{id}}">{{#str}}checked, quizaccess_roomcode{{/str}}<span class="visually-hidden">: {{name}}</span></button>
+                        </form>
+                    {{/canopen}}
+                {{/cancheck}}
                 {{#missing}}
                     {{#canopen}}<a class="btn btn-outline-primary" href="{{letin}}" data-focus="person{{id}}">{{#str}}letin, quizaccess_roomcode{{/str}}<span class="visually-hidden">: {{name}}</span></a>{{/canopen}}
                     {{^canopen}}<span class="roomcode-mark">{{#str}}missing, quizaccess_roomcode{{/str}}</span>{{/canopen}}

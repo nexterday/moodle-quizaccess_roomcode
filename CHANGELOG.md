@@ -19,3 +19,5 @@ and version numbers follow [Semantic Versioning](https://semver.org/).
 - Staff view for the phone: who is missing, who is in, doors, help.
 - People and groups who need no code.
 - Paper codes for one use each.
+- List of all entries with filters and download, and a source for own reports.
+- Identity check: picture, student number and a tick for each person.

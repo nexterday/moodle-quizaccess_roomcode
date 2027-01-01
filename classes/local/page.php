@@ -34,6 +34,7 @@ class page {
         ['wall', 'viewreport', 'wall'],
         ['staff', 'viewreport', 'whoisin'],
         ['letin', 'exempt', 'letsomebodyin'],
+        ['entries', 'viewreport', 'entrylist'],
         ['rooms', 'manage', 'rooms'],
         ['exempt', 'manage', 'withoutcode'],
         ['papers', 'manage', 'papers'],

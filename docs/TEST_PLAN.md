@@ -133,6 +133,18 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
   *Automatic: rooms_test.*
 - [ ] **TP-113** "Make unused codes useless" after a sheet was lost. *Automatic: rooms_test.*
 
+## List and identity check
+
+- [ ] **TP-130** "List" after the exam: one row for each entry with room, way, time, reason and staff. Download it as a table and
+  compare the number of rows. *Automatic: lists_test.*
+- [ ] **TP-131** Staff with separate groups find only their own people in the list and in the download. *Automatic: lists_test.*
+- [ ] **TP-132** Write `=1+1` as a reason and open the download in a program for tables. It stays text. *Automatic: lists_test.*
+- [ ] **TP-133** Switch the identity check on. Picture, name and number stand beside the button "Checked", also at 390 pixels. Tick
+  30 people with the filter "Not checked". *Automatic in part: lists.feature.*
+- [ ] **TP-134** Two members of staff tick the same person at once. There is one tick and one line in the log. *Automatic in part:
+  lists_test.*
+- [ ] **TP-135** Build a report for the site from "Entries into quiz rooms". *Automatic: entries_test.*
+
 ## Outage
 
 - [ ] **TP-120** Take the wall off the network for two minutes. It goes on changing the code, the codes count, and it says that

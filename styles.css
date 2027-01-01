@@ -438,7 +438,8 @@ input.form-control.roomcode-field {
     display: none;
 }
 
-.roomcode-doors form {
+.roomcode-doors form,
+.roomcode-people form {
     flex: none;
 }
 
@@ -453,7 +454,6 @@ input.form-control.roomcode-field {
 
 .roomcode-mark {
     color: var(--rc-soft);
-    text-align: end;
 }
 
 .roomcode-people li > .btn {
@@ -474,6 +474,24 @@ input.form-control.roomcode-field {
 .roomcode-staff .roomcode-note {
     font-size: 1rem;
     text-align: start;
+}
+
+.roomcode-people img {
+    border-radius: .5rem;
+    flex: none;
+    height: 4rem;
+    object-fit: cover;
+    width: 4rem;
+}
+
+.roomcode-who {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* A button under the mouse is filled too, so colour alone would not say who was checked. */
+.roomcode-people [aria-pressed="true"]::before {
+    content: "\2713\00a0";
 }
 
 /* Sheet with paper codes. */
