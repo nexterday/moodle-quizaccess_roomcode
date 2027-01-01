@@ -145,6 +145,19 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
   lists_test.*
 - [ ] **TP-135** Build a report for the site from "Entries into quiz rooms". *Automatic: entries_test.*
 
+## Backup, deletion, next year
+
+- [ ] **TP-140** Back up the course with user data and restore it on another site. Settings, rooms, exceptions and lists are there,
+  doors are closed, and an old paper code is refused. *Automatic: backup_test.*
+- [ ] **TP-141** Look into `quiz.xml` of the backup. There is no secret of a room and no paper code. *Automatic: backup_test.*
+- [ ] **TP-142** Duplicate the quiz in its course. Rooms and exceptions of groups are kept. *Automatic: backup_test.*
+- [ ] **TP-143** Restore into a course without the groups. The room of a missing group says "Group was deleted", and nobody gets in
+  until staff choose another group. *Automatic in part: backup_test.*
+- [ ] **TP-144** Set 1 day, close the quiz two days ago and run the task. Lists are empty, attempts and grades are there.
+  *Automatic: retention_test.*
+- [ ] **TP-145** Reset the course with quiz attempts. Nobody is in, and doors are closed. *Automatic: retention_test.*
+- [ ] **TP-146** Delete a group that has a room and an exception. The staff pages still open. *Automatic in part: retention_test.*
+
 ## Outage
 
 - [ ] **TP-120** Take the wall off the network for two minutes. It goes on changing the code, the codes count, and it says that
