@@ -25,13 +25,13 @@
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Context variables required for this template:
-    * cmid, roomid, key
+    * cmid, roomid, key, identity
     * choices - rooms with name (escaped already), url, current
     * roster - html
 
     Example context (json):
     {
-        "cmid": 5, "roomid": 0, "key": "a", "haschoices": true, "choices": [{"name": "HG E 7", "url": "#", "current": true}],
+        "cmid": 5, "roomid": 0, "key": "a", "identity": true, "haschoices": true, "choices": [{"name": "HG E 7", "url": "#", "current": true}],
         "roster": "<p>List</p>"
     }
 }}
@@ -49,6 +49,10 @@
                 {{#str}}in, quizaccess_roomcode{{/str}} <span data-count="in"></span></button>
             <button type="button" class="btn btn-outline-secondary" data-filter="all" aria-pressed="false">
                 {{#str}}all{{/str}} <span data-count="all"></span></button>
+            {{#identity}}
+                <button type="button" class="btn btn-outline-secondary" data-filter="unchecked" aria-pressed="false">
+                    {{#str}}notchecked, quizaccess_roomcode{{/str}} <span data-count="unchecked"></span></button>
+            {{/identity}}
         </div>
         <input type="search" class="form-control" data-region="search" autocomplete="off"
             placeholder="{{#str}}searchperson, quizaccess_roomcode{{/str}}"
@@ -62,6 +66,7 @@
     <p class="roomcode-empty" data-region="empty" hidden
         data-missing="{{#str}}nobodymissing, quizaccess_roomcode{{/str}}"
         data-in="{{#str}}nobodyin, quizaccess_roomcode{{/str}}"
+        data-unchecked="{{#str}}nobodyunchecked, quizaccess_roomcode{{/str}}"
         data-all="{{#str}}nostudents, quizaccess_roomcode{{/str}}"
         data-search="{{#str}}nobodyfound, quizaccess_roomcode{{/str}}"></p>
 </div>

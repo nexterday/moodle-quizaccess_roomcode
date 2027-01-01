@@ -72,7 +72,7 @@ class letin_form extends \moodleform {
         if (!in_array($data['reason'] ?? '', self::REASONS, true)) {
             $errors['reason'] = get_string('required');
         }
-        if (($data['reason'] ?? '') === 'other' && trim($data['note'] ?? '') === '') {
+        if (($data['reason'] ?? '') === 'other' && trim($data['note'] ?? '', "=+-@ \t\r\n") === '') {
             $errors['note'] = get_string('reasonneeded', 'quizaccess_roomcode');
         }
         return $errors;
@@ -85,7 +85,8 @@ class letin_form extends \moodleform {
      * @return string
      */
     public static function reason(\stdClass $data): string {
-        $note = trim($data->note ?? '');
+        // The reason appears in downloaded lists, where a program for tables would run a text that begins like a formula.
+        $note = trim(ltrim($data->note ?? '', "=+-@ \t\r\n"));
         $name = get_string("reason_$data->reason", 'quizaccess_roomcode');
         return $data->reason === 'other' ? $note : ($note === '' ? $name : "$name: $note");
     }

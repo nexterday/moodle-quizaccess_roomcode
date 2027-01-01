@@ -50,6 +50,13 @@ $functions = [
         'readonlysession' => true,
         'capabilities' => 'quizaccess/roomcode:viewreport',
     ],
+    'quizaccess_roomcode_set_checked' => [
+        'classname' => \quizaccess_roomcode\external\set_checked::class,
+        'description' => 'Ticks that the identity of a student was checked',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'quizaccess/roomcode:exempt',
+    ],
     'quizaccess_roomcode_set_door' => [
         'classname' => \quizaccess_roomcode\external\set_door::class,
         'description' => 'Opens or closes the door of a room',

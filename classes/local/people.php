@@ -62,10 +62,12 @@ class people {
     /**
      * Fields needed to show names and student numbers.
      *
+     * @param bool $picture also what a picture needs
      * @return string for expected()
      */
-    public static function name_fields(): string {
-        return 'u.id, u.idnumber' . \core_user\fields::for_name()->get_sql('u')->selects;
+    public static function name_fields(bool $picture = false): string {
+        $fields = $picture ? \core_user\fields::for_userpic() : \core_user\fields::for_name();
+        return 'u.id, u.idnumber' . $fields->excluding('id')->get_sql('u')->selects;
     }
 
     /**

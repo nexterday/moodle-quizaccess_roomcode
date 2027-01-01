@@ -26,6 +26,7 @@
 require(__DIR__ . '/../../../../config.php');
 
 use quizaccess_roomcode\local\access;
+use quizaccess_roomcode\local\identity;
 use quizaccess_roomcode\local\page;
 use quizaccess_roomcode\local\roster;
 
@@ -51,6 +52,13 @@ if ($doorid && data_submitted()) {
     redirect($url);
 }
 
+$check = optional_param('check', 0, PARAM_INT);
+if ($check && data_submitted()) {
+    require_sesskey();
+    identity::set($access, $check, required_param('checked', PARAM_BOOL));
+    redirect($url);
+}
+
 $state = roster::state($access, $roomid, time());
 $choices = [];
 foreach (count($rooms) > 1 ? [0 => null] + $rooms : [] as $id => $room) {
@@ -67,6 +75,7 @@ echo $OUTPUT->render_from_template('quizaccess_roomcode/staff', [
     'cmid' => $cmid,
     'roomid' => $roomid,
     'key' => md5(json_encode($state)),
+    'identity' => $state['identity'],
     'choices' => $choices,
     'haschoices' => (bool)$choices,
     'roster' => $OUTPUT->render_from_template('quizaccess_roomcode/roster', $state + ['sesskey' => sesskey()]),

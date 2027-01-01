@@ -49,7 +49,7 @@ export const init = () => {
             // Somebody who is looked for by name is shown whatever the filter says.
             const text = words.length ? row.querySelector('.roomcode-person').textContent.toLocaleLowerCase() : '';
             const fits = words.length ? words.every((word) => text.includes(word))
-                : filter === 'all' || row.dataset.state === filter;
+                : filter === 'all' || row.dataset.state === filter || (filter === 'unchecked' && !!row.dataset.unchecked);
             row.hidden = !fits;
             visible += fits ? 1 : 0;
         });
@@ -126,6 +126,29 @@ export const init = () => {
             });
             region('search').value = '';
             apply();
+        }
+    });
+    // A tick is one of hundreds, so the page does not load again for it. The button shows what the server has stored.
+    root.addEventListener('submit', async(event) => {
+        const form = event.target.closest('[data-action="check"]');
+        if (!form) {
+            return;
+        }
+        event.preventDefault();
+        const button = form.querySelector('button');
+        button.disabled = true;
+        try {
+            await call('set_checked', {
+                cmid: root.dataset.cmid,
+                userid: form.elements.check.value,
+                checked: form.elements.checked.value === '1',
+            });
+            button.disabled = false;
+            button.focus({preventScroll: true});
+            await poll();
+        } catch (error) {
+            button.disabled = false;
+            note(error.kind ?? 'offline');
         }
     });
     region('search').addEventListener('input', apply);
