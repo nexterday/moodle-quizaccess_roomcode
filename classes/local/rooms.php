@@ -112,7 +112,8 @@ class rooms {
             $room->openedby = $userid;
             $room->timeopened = $now;
             $room->timeclose = $minutes ? $now + $minutes * MINSECS : 0;
-            $DB->update_record(self::TABLE, $room);
+            $fields = ['id', 'state', 'openedby', 'timeopened', 'timeclose'];
+            $DB->update_record(self::TABLE, array_intersect_key((array)$room, array_flip($fields)));
         }
         return $room;
     }
@@ -127,7 +128,7 @@ class rooms {
         global $DB;
         if ((int)$room->state !== self::CLOSED) {
             $room->state = self::CLOSED;
-            $DB->update_record(self::TABLE, $room);
+            $DB->set_field(self::TABLE, 'state', self::CLOSED, ['id' => $room->id]);
         }
         return $room;
     }

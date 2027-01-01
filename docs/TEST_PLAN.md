@@ -32,6 +32,8 @@ Tester: ______  Date: ______  Version: ______  Browser: ______  Site: ______
 vendor/bin/phpunit --testsuite quizaccess_roomcode_testsuite
 ```
 
+Browser tests: `vendor/bin/behat --tags=@quizaccess_roomcode`.
+
 A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/phpunit <path>/tests/gate_test.php`.
 
 ## Starting with a code
@@ -57,6 +59,32 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
 - [ ] **TP-12** Quiz whose attempts are prepared before the opening. The prepared attempt does not begin without a code.
   *Automatic: rule_test.*
 - [ ] **TP-13** Preview by a teacher. No code is asked. *Automatic: rule_test.*
+
+## The wall
+
+- [ ] **TP-50** Lecturer, door not opened yet. "Open the wall" on the quiz page, choose HG E 7, "Open the door". QR code, digits,
+  the ring and "0 of 135 are in" appear. "Close the door" takes the code away. *Automatic: wall.feature, wall_test.*
+- [ ] **TP-51** Watch one change. The code fades over softly, the new one counts at once, the old one for one change longer. With
+  "reduce motion" in the system settings it changes without fading.
+- [ ] **TP-52** Scan the code with a phone from the last row of the room, in light and in dark colours.
+- [ ] **TP-53** Wall at 390, 768, 1366 and 1920 pixels, and with the sizes A- and A+. Nothing is cut off, and the bar "Next" of
+  Moodle 5.3 does not cover it.
+- [ ] **TP-54** Full screen. After four seconds without the mouse only the code is left; a movement brings the buttons back.
+- [ ] **TP-55** Clock of the projector computer ten minutes wrong. The code is still the right one: only the server counts.
+- [ ] **TP-56** Wall without JavaScript. The door can be opened, and the page loads itself again every ten seconds.
+  *Automatic in part: wall.feature.*
+- [ ] **TP-57** Student opens the address of the wall or calls its web service. "No permission" on both. *Automatic: wall_test.*
+- [ ] **TP-58** Staff of group 1 with separate groups. Only HG E 7 is offered; the number of another room in the address is
+  refused. Staff in no group get a text that says why there is no room. *Automatic: wall_test.*
+- [ ] **TP-59** Two languages installed. The wall in German, while the other pages of the lecturer stay English.
+
+## Settings
+
+- [ ] **TP-60** Each preset once: choose it, change one value, save, open the wall. *Automatic in part: wall.feature.*
+- [ ] **TP-61** Administration: set a default, lock it, put one behind "Show more", and add a preset for the site. A line that
+  cannot be read is refused with the line in the message. *Automatic in part: presets_test.*
+- [ ] **TP-62** Change the length while the wall is open. The wall shows a code of the new length within five seconds.
+  *Automatic in part: wall_test.*
 
 ## Without the page
 

@@ -70,6 +70,53 @@ class settings {
         'message' => '',
     ];
 
+    /** @var string[] Settings in view in the form of the quiz. The others are behind "Show more", unless the site changes it. */
+    public const IN_VIEW = ['display', 'period', 'doorminutes'];
+
+    /**
+     * Values of a setting that is chosen from a list.
+     *
+     * @param string $name
+     * @return string[] text by value, empty if the setting is a number or a text
+     */
+    public static function options(string $name): array {
+        $list = fn($key, $values) => array_combine($values, array_map(
+            fn($value) => get_string($key, 'quizaccess_roomcode', $value),
+            $values
+        ));
+        switch ($name) {
+            case 'enabled':
+            case 'askagain':
+            case 'identity':
+                return [0 => get_string('no'), 1 => get_string('yes')];
+            case 'period':
+                return $list('everyseconds', code::PERIODS);
+            case 'display':
+                $names = ['display_both', 'display_qr', 'display_digits'];
+                return array_map(fn($key) => get_string($key, 'quizaccess_roomcode'), $names);
+            case 'codelength':
+                $options = [];
+                foreach (code::LENGTHS as $length) {
+                    $tries = 1 / code::guess_per_hour($length);
+                    // Two digits that count are as exact as such a number can be.
+                    $chance = number_format(round($tries, 1 - (int)floor(log10($tries))), 0, '', ' ');
+                    $texts = ['length' => $length, 'chance' => $chance];
+                    $options[$length] = get_string('lengthchance', 'quizaccess_roomcode', $texts);
+                }
+                return $options;
+        }
+        return [];
+    }
+
+    /**
+     * Defaults of the site.
+     *
+     * @return array all settings
+     */
+    public static function defaults(): array {
+        return self::clean(['preset' => '', 'message' => ''] + (array)get_config('quizaccess_roomcode'));
+    }
+
     /**
      * Brings values into the allowed range. What is missing or makes no sense becomes the default.
      *
@@ -136,7 +183,7 @@ class settings {
         if (!$values || (!$row && empty($values['enabled']))) {
             return;
         }
-        $new = self::clean(array_replace($row ? (array)$row : [], $values));
+        $new = self::clean(array_replace($row ? (array)$row : self::defaults(), $values));
         $new += ['quizid' => $quizid, 'format' => self::FORMAT, 'timemodified' => time()];
         if ($row) {
             $DB->update_record(self::TABLE, ['id' => $row->id] + $new);

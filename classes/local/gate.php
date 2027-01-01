@@ -304,6 +304,12 @@ class gate {
             'reason' => null,
         ];
         $entry->id = $DB->insert_record(self::TABLE, $entry);
+        \quizaccess_roomcode\event\student_entered::create([
+            'context' => \context_module::instance($this->quiz->cmid),
+            'objectid' => $entry->id,
+            'relateduserid' => $this->userid,
+            'other' => ['roomid' => $roomid, 'way' => $way],
+        ])->trigger();
         return $entry;
     }
 
