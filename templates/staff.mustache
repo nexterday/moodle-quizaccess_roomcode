@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_roomcode/staff
+
+    Frame of the staff view: rooms, filter and search. The list itself comes from "roster".
+
+    @package    quizaccess_roomcode
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * cmid, roomid, key
+    * choices - rooms with name (escaped already), url, current
+    * roster - html
+
+    Example context (json):
+    {
+        "cmid": 5, "roomid": 0, "key": "a", "haschoices": true, "choices": [{"name": "HG E 7", "url": "#", "current": true}],
+        "roster": "<p>List</p>"
+    }
+}}
+<div class="roomcode roomcode-staff" data-region="roomcode-staff" data-cmid="{{cmid}}" data-room="{{roomid}}" data-key="{{key}}">
+    {{#haschoices}}
+        <nav class="roomcode-choices" aria-label="{{#str}}rooms, quizaccess_roomcode{{/str}}">
+            {{#choices}}<a href="{{url}}" {{#current}}aria-current="true"{{/current}}>{{{name}}}</a>{{/choices}}
+        </nav>
+    {{/haschoices}}
+    <div class="roomcode-filter" data-region="filter" hidden>
+        <div class="btn-group" role="group" aria-label="{{#str}}show{{/str}}">
+            <button type="button" class="btn btn-outline-secondary" data-filter="missing" aria-pressed="true">
+                {{#str}}missing, quizaccess_roomcode{{/str}} <span data-count="missing"></span></button>
+            <button type="button" class="btn btn-outline-secondary" data-filter="in" aria-pressed="false">
+                {{#str}}in, quizaccess_roomcode{{/str}} <span data-count="in"></span></button>
+            <button type="button" class="btn btn-outline-secondary" data-filter="all" aria-pressed="false">
+                {{#str}}all{{/str}} <span data-count="all"></span></button>
+        </div>
+        <input type="search" class="form-control" data-region="search" autocomplete="off"
+            placeholder="{{#str}}searchperson, quizaccess_roomcode{{/str}}"
+            aria-label="{{#str}}searchperson, quizaccess_roomcode{{/str}}">
+    </div>
+    <p class="roomcode-note" role="status" data-region="note"
+        data-offline="{{#str}}staff_offline, quizaccess_roomcode{{/str}}"
+        data-login="{{#str}}note_login, quizaccess_roomcode{{/str}}"
+        data-refused="{{#str}}note_refused, quizaccess_roomcode{{/str}}"></p>
+    <div data-region="roster">{{{roster}}}</div>
+    <p class="roomcode-empty" data-region="empty" hidden
+        data-missing="{{#str}}nobodymissing, quizaccess_roomcode{{/str}}"
+        data-in="{{#str}}nobodyin, quizaccess_roomcode{{/str}}"
+        data-all="{{#str}}nostudents, quizaccess_roomcode{{/str}}"
+        data-search="{{#str}}nobodyfound, quizaccess_roomcode{{/str}}"></p>
+</div>

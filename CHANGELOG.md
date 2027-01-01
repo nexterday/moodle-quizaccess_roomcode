@@ -15,3 +15,7 @@ and version numbers follow [Semantic Versioning](https://semver.org/).
 - Settings for each quiz with presets, and defaults, locks and own presets for the site.
 - Scan the code with the phone and take the quiz there, or let the own computer go on by itself.
 - Staff let somebody in by hand, with a reason.
+- Several rooms, by hand, from the groups, or from another system through a hook.
+- Staff view for the phone: who is missing, who is in, doors, help.
+- People and groups who need no code.
+- Paper codes for one use each.

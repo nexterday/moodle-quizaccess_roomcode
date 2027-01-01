@@ -137,18 +137,40 @@ class people {
     }
 
     /**
-     * How many people are in a room, and how many belong there.
+     * The last entry of each person that led into the quiz or still can.
+     *
+     * Somebody who showed a code and did not start in time has to show one again, and so is missing.
+     *
+     * @param access $access
+     * @param int $now
+     * @return \stdClass[] by user id
+     */
+    public static function entries(access $access, int $now): array {
+        global $DB;
+        $timeopen = (int)$access->quizobj->get_quiz()->timeopen;
+        $fields = 'id, userid, roomid, way, timecreated, timeused';
+        $entries = [];
+        foreach ($DB->get_records(gate::TABLE, ['quizid' => $access->settings->quizid], 'id', $fields) as $entry) {
+            if ($entry->timeused || gate::free_until($entry, $timeopen) > $now) {
+                $entries[$entry->userid] = $entry;
+            }
+        }
+        return $entries;
+    }
+
+    /**
+     * How many people are in a room, and how many belong there. Who needs no code is not waited for.
      *
      * @param access $access
      * @param \stdClass $room
      * @return int[] in, all
      */
     public static function count(access $access, \stdClass $room): array {
-        global $DB;
         $users = self::expected($access);
-        $in = $DB->get_records_menu(gate::TABLE, ['quizid' => $room->quizid, 'roomid' => $room->id], '', 'DISTINCT userid, roomid');
-        $in = array_intersect_key($in, $users);
-        $here = array_filter($users, fn($user) => $user->roomid === (int)$room->id);
-        return [count($in), count($here + $in)];
+        $entries = array_intersect_key(self::entries($access, time()), $users);
+        $in = array_filter($entries, fn($entry) => (int)$entry->roomid === (int)$room->id);
+        $missing = array_diff_key($users, $entries, exemptions::userids($access->settings->quizid));
+        $missing = array_filter($missing, fn($user) => $user->roomid === (int)$room->id);
+        return [count($in), count($in) + count($missing)];
     }
 }

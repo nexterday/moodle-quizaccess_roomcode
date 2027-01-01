@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_roomcode/sheet
+
+    Sheet with paper codes, to print and cut.
+
+    @package    quizaccess_roomcode
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * codes - each with code
+    * room, quiz - escaped already
+    * back
+
+    Example context (json):
+    {"room": "HG E 7", "quiz": "Midterm: beams and trusses", "back": "#", "codes": [{"code": "48291 30577"}, {"code": "11804 92265"}]}
+}}
+<main class="roomcode roomcode-sheet">
+    <div class="d-print-none">
+        <h1 class="roomcode-title">{{#str}}papers, quizaccess_roomcode{{/str}}</h1>
+        <div class="alert alert-warning">{{#str}}papersonce, quizaccess_roomcode{{/str}}</div>
+        <p class="roomcode-actions">
+            <button type="button" class="btn btn-primary" data-action="print">{{#str}}print, quizaccess_roomcode{{/str}}</button>
+            <a class="btn btn-outline-secondary" href="{{back}}">{{#str}}back{{/str}}</a>
+        </p>
+    </div>
+    <ul class="roomcode-slips">
+        {{#codes}}
+            <li><span>{{{quiz}}}</span>{{#room}}<span>{{{room}}}</span>{{/room}}<strong>{{code}}</strong>
+                <small>{{#str}}slip, quizaccess_roomcode{{/str}}</small></li>
+        {{/codes}}
+    </ul>
+</main>

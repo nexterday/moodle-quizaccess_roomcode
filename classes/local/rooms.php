@@ -158,4 +158,124 @@ class rooms {
         $own = array_filter($rooms, fn($room) => $room->groupid && groups_is_member($room->groupid, $userid));
         return $own ?: array_filter($rooms, fn($room) => !$room->groupid);
     }
+
+    /**
+     * Adds a room by hand.
+     *
+     * The single room without a name that each quiz begins with goes if nobody has used it. Else it gets a name.
+     *
+     * @param \stdClass[] $rooms all rooms of the quiz
+     * @param string $name
+     * @param int $groupid
+     */
+    public static function add(array $rooms, string $name, int $groupid): void {
+        $quizid = (int)reset($rooms)->quizid;
+        gate::locked("rooms:$quizid", function () use ($rooms, $quizid, $name, $groupid) {
+            self::create($quizid, $name, $groupid);
+            self::settle_nameless($rooms);
+        });
+    }
+
+    /**
+     * Makes a room for each group that has none.
+     *
+     * @param \stdClass[] $rooms all rooms of the quiz
+     * @param string[] $groups names by id
+     * @return int number of new rooms
+     */
+    public static function from_groups(array $rooms, array $groups): int {
+        $quizid = (int)reset($rooms)->quizid;
+        $missing = array_diff_key($groups, array_flip(array_column($rooms, 'groupid')));
+        return gate::locked("rooms:$quizid", function () use ($rooms, $quizid, $missing) {
+            foreach (array_keys($missing) as $groupid) {
+                // The stored name of the group, not the one that is ready for the page.
+                $name = \core_text::substr((string)groups_get_group_name($groupid), 0, 100);
+                self::create($quizid, trim(clean_param($name, PARAM_TEXT)) ?: (string)$groupid, $groupid);
+            }
+            $missing && self::settle_nameless($rooms);
+            return count($missing);
+        });
+    }
+
+    /**
+     * Gives the first room a name or removes it, once there are others.
+     *
+     * @param \stdClass[] $rooms
+     */
+    private static function settle_nameless(array $rooms): void {
+        global $DB;
+        foreach ($rooms as $room) {
+            if ((string)$room->name !== '') {
+                continue;
+            }
+            if (self::why_kept($room) === null) {
+                self::remove($room);
+            } else {
+                $DB->set_field(self::TABLE, 'name', get_string('firstroom', 'quizaccess_roomcode'), ['id' => $room->id]);
+            }
+        }
+    }
+
+    /**
+     * Changes name and group.
+     *
+     * @param \stdClass $room
+     * @param string $name
+     * @param int $groupid
+     */
+    public static function change(\stdClass $room, string $name, int $groupid): void {
+        global $DB;
+        $DB->update_record(self::TABLE, ['id' => $room->id, 'name' => $name, 'groupid' => $groupid]);
+    }
+
+    /**
+     * Why a room cannot go.
+     *
+     * @param \stdClass $room
+     * @return string|null text, or null if it can
+     */
+    public static function why_kept(\stdClass $room): ?string {
+        global $DB;
+        if (self::is_open($room, time())) {
+            return get_string('roomisopen', 'quizaccess_roomcode');
+        }
+        if ($DB->record_exists(gate::TABLE, ['roomid' => $room->id])) {
+            return get_string('roomhasentries', 'quizaccess_roomcode');
+        }
+        // Printed sheets may be on their way to the room already.
+        $papers = $DB->record_exists(papers::TABLE, ['roomid' => $room->id, 'timeused' => 0]);
+        return $papers ? get_string('roomhaspapers', 'quizaccess_roomcode') : null;
+    }
+
+    /**
+     * Deletes a room, unless it is needed.
+     *
+     * @param \stdClass $room
+     * @return string|null text with the reason if it stays
+     */
+    public static function delete(\stdClass $room): ?string {
+        return gate::locked("rooms:$room->quizid", function () use ($room) {
+            global $DB;
+            if ($DB->count_records(self::TABLE, ['quizid' => $room->quizid]) < 2) {
+                return get_string('lastroom', 'quizaccess_roomcode');
+            }
+            $why = self::why_kept($room);
+            if ($why === null) {
+                self::remove($room);
+            }
+            return $why;
+        });
+    }
+
+    /**
+     * Removes a room with all that belongs to it.
+     *
+     * @param \stdClass $room
+     */
+    public static function remove(\stdClass $room): void {
+        global $DB;
+        $DB->delete_records(papers::TABLE, ['roomid' => $room->id]);
+        $DB->delete_records(seats::TABLE, ['roomid' => $room->id]);
+        $DB->delete_records(self::TABLE, ['id' => $room->id]);
+    }
 }

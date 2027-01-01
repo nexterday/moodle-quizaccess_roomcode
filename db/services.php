@@ -26,6 +26,14 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    'quizaccess_roomcode_get_roster' => [
+        'classname' => \quizaccess_roomcode\external\get_roster::class,
+        'description' => 'Who is in and who is missing, for staff',
+        'type' => 'read',
+        'ajax' => true,
+        'readonlysession' => true,
+        'capabilities' => 'quizaccess/roomcode:viewreport',
+    ],
     'quizaccess_roomcode_get_status' => [
         'classname' => \quizaccess_roomcode\external\get_status::class,
         'description' => 'Whether the person who asks can start the quiz now',

@@ -62,7 +62,7 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
 
 ## The wall
 
-- [ ] **TP-50** Lecturer, door not opened yet. "Open the wall" on the quiz page, choose HG E 7, "Open the door". QR code, digits,
+- [ ] **TP-50** Lecturer, door not opened yet. "Wall" on the quiz page, choose HG E 7, "Open the door". QR code, digits,
   the ring and "0 of 135 are in" appear. "Close the door" takes the code away. *Automatic: wall.feature, wall_test.*
 - [ ] **TP-51** Watch one change. The code fades over softly, the new one counts at once, the old one for one change longer. With
   "reduce motion" in the system settings it changes without fading.
@@ -99,6 +99,45 @@ A pass ends with `OK` and names no skipped test. One file alone: `vendor/bin/php
 - [ ] **TP-82** Staff of group 1 with separate groups find only the students of group 1. Without the right "exempt" the page says
   "no permission".
 - [ ] **TP-83** Student with five wrong codes who has to wait: letting in by hand ends the wait. *Automatic: scan_test.*
+
+## Several rooms
+
+- [ ] **TP-90** "Rooms", "Make a room for each group". Each group has its room, and the single room of the beginning is gone.
+  *Automatic: rooms.feature.*
+- [ ] **TP-91** Two walls side by side, HG E 7 and HG F 30. Each shows its own code. A student of HG E 7 types the code of HG F 30:
+  the text names the right room, and it costs no try. *Automatic: gate_test.*
+- [ ] **TP-92** Delete a room in which somebody came in, one with an open door, one with unused paper codes, and the last one. Each
+  stays, with the reason. *Automatic: rooms_test.*
+- [ ] **TP-93** Connect a room system (see `tests/fixtures/hooks.php`) and take over its rooms twice. Nobody is there twice, and
+  a renamed room keeps its code. *Automatic: rooms_test.*
+
+## Staff view
+
+- [ ] **TP-100** Phone, "Who is in". Filters, search and door buttons can be used with one thumb. *Automatic in part: rooms.feature.*
+- [ ] **TP-101** A student enters while the list is open. The name moves from "Missing" to "In" within six seconds, and the focus
+  stays where it was.
+- [ ] **TP-102** A student shows a code and does not start for ten minutes. The name is under "Missing" again.
+  *Automatic: rooms_test.*
+- [ ] **TP-103** Everybody is in: "Nobody is missing." A course without students says so.
+- [ ] **TP-104** Staff of group 1 with separate groups see group 1 only and get no page for rooms and paper codes.
+  *Automatic: rooms_test.*
+- [ ] **TP-105** Take the phone off the network. The page says that the list may be old, and goes on when the network is back.
+
+## Without a code, and on paper
+
+- [ ] **TP-110** Free the group "Zurich" from the code. Its members start at home without one, and the wall does not count them as
+  missing. *Automatic: rooms_test.*
+- [ ] **TP-111** Make 20 paper codes, print them and cut one out. One student comes in with it, the next one with the same code is
+  refused. *Automatic: rooms.feature, rooms_test.*
+- [ ] **TP-112** Paper code while the door is closed, and in the wrong room. Both are refused, and the code can still be used.
+  *Automatic: rooms_test.*
+- [ ] **TP-113** "Make unused codes useless" after a sheet was lost. *Automatic: rooms_test.*
+
+## Outage
+
+- [ ] **TP-120** Take the wall off the network for two minutes. It goes on changing the code, the codes count, and it says that
+  there is no connection. After that it goes on by itself.
+- [ ] **TP-121** The same for five minutes. After about two minutes the wall shows no code any more and says what to do.
 
 ## Settings
 
