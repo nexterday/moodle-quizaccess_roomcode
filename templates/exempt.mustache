@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_roomcode/exempt
+
+    List of those who need no code.
+
+    @package    quizaccess_roomcode
+    @copyright  2027 Nexterday {@link https://github.com/nexterday}
+    @author     Nexterday
+    @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * rows - id, who (escaped already), reason
+    * hasrows, action, sesskey
+
+    Example context (json):
+    {"hasrows": true, "action": "#", "sesskey": "x", "rows": [{"id": 1, "who": "Group: Zurich", "reason": "Writes from home"}]}
+}}
+<div class="roomcode">
+    <p>{{#str}}withoutcode_how, quizaccess_roomcode{{/str}}</p>
+    {{#hasrows}}
+        <ul class="roomcode-doors">
+            {{#rows}}
+                <li>
+                    <span><strong>{{{who}}}</strong> <span class="roomcode-soft">{{reason}}</span></span>
+                    <form method="post" action="{{action}}">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="remove" value="{{id}}">
+                        <button type="submit" class="btn btn-outline-secondary">{{#str}}remove{{/str}}<span class="visually-hidden">: {{{who}}}</span></button>
+                    </form>
+                </li>
+            {{/rows}}
+        </ul>
+    {{/hasrows}}
+</div>

@@ -73,8 +73,8 @@ Feature: Come in with the phone or with the help of staff
   @javascript
   Scenario: Staff let a student in by hand
     Given I am on the "Midterm: beams & trusses" "quiz activity" page logged in as lecturer
-    When I follow "Let somebody in"
-    And I set the field "Student" to "Marco O'Neill"
+    When I follow "Who is in"
+    And I click on "Let in: Marco O'Neill" "link"
     And I set the field "Reason" to "Something else (please write a note)"
     And I press "Let in"
     And I should see "Please write a short reason."

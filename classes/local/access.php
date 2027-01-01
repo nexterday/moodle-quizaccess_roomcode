@@ -108,6 +108,15 @@ class access {
     }
 
     /**
+     * Stops people who see only some groups. Rooms, exemptions and paper codes belong to the whole quiz.
+     */
+    public function require_all_groups(): void {
+        if ($this->groupids !== null) {
+            throw new \moodle_exception('needallgroups', 'quizaccess_roomcode', $this->quizobj->view_url());
+        }
+    }
+
+    /**
      * Whether the person may open doors and let people in.
      *
      * @return bool

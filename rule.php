@@ -28,6 +28,7 @@ use mod_quiz\local\access_rule_base;
 use mod_quiz\quiz_settings;
 use quizaccess_roomcode\local\gate;
 use quizaccess_roomcode\local\presets;
+use quizaccess_roomcode\local\page;
 use quizaccess_roomcode\local\settings;
 
 /**
@@ -54,14 +55,11 @@ class quizaccess_roomcode extends access_rule_base {
 
     #[\Override]
     public function description() {
+        $context = $this->quizobj->get_context();
+        $wanted = has_capability('quizaccess/roomcode:viewreport', $context) ? ['wall', 'staff', 'rooms'] : ['letin'];
         $links = [];
-        $pages = ['wall.php' => ['viewreport', 'openwall'], 'letin.php' => ['exempt', 'letsomebodyin']];
-        foreach ($pages as $page => [$right, $text]) {
-            if (has_capability("quizaccess/roomcode:$right", $this->quizobj->get_context())) {
-                $url = new moodle_url("/mod/quiz/accessrule/roomcode/$page", ['id' => $this->quizobj->get_cmid()]);
-                $class = ['class' => 'btn btn-outline-primary btn-sm'];
-                $links[] = html_writer::link($url, get_string($text, 'quizaccess_roomcode'), $class);
-            }
+        foreach (page::links($context, $wanted) as $link) {
+            $links[] = html_writer::link($link['url'], $link['name'], ['class' => 'btn btn-outline-primary btn-sm']);
         }
         return $links ? get_string('description_staff', 'quizaccess_roomcode') . ' ' . implode(' ', $links)
             : get_string('description', 'quizaccess_roomcode');

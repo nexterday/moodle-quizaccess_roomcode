@@ -36,6 +36,9 @@ use quizaccess_roomcode\local\settings;
  * Looks up what the wall shows, because no feature file can know it.
  */
 class behat_quizaccess_roomcode extends behat_base {
+    /** @var string Paper code seen on the sheet. */
+    private string $paper = '';
+
     /**
      * Opens a page of the rule.
      *
@@ -125,6 +128,30 @@ class behat_quizaccess_roomcode extends behat_base {
     public function the_student_has_scanned(string $username, string $name): void {
         $userid = (int)core_user::get_user_by_username($username)->id;
         $quiz = mod_quiz\quiz_settings::create($this->quiz($name)->id, $userid)->get_quiz();
-        (new gate($quiz, $userid))->enter($this->code($name)[1], time(), gate::SCANNED);
+        $settings = settings::load($quiz->id);
+        $rooms = rooms::all($quiz->id);
+        $mine = rooms::for_user($rooms, $userid);
+        $step = code::step(time(), $settings->period);
+        $code = code::at(reset($mine), $step, settings::length($settings, count($rooms)));
+        (new gate($quiz, $userid))->enter($code, time(), gate::SCANNED);
+    }
+
+    /**
+     * Remembers the first code of the sheet.
+     *
+     * @When I keep the paper code
+     */
+    public function i_keep_the_paper_code(): void {
+        $this->paper = $this->find('css', '.roomcode-slips strong')->getText();
+    }
+
+    /**
+     * Types the remembered code.
+     *
+     * @When I type the paper code
+     */
+    public function i_type_the_paper_code(): void {
+        $field = get_string('codefromwall', 'quizaccess_roomcode');
+        $this->execute('behat_forms::i_set_the_field_to', [$field, $this->paper]);
     }
 }

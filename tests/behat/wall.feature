@@ -51,7 +51,7 @@ Feature: Start a quiz with the code on the wall
     Given the doors of the quiz "Midterm: beams & trusses" are open
     And I am on the "Midterm: beams & trusses" "quiz activity" page logged in as student
     And I should see "To start, you need the code that is shown in the room."
-    And I should not see "Open the wall"
+    And I should not see "Wall"
     When I press "Attempt quiz"
     And I set the field "Code on the wall" to "12"
     And I press "Start attempt"
@@ -70,7 +70,7 @@ Feature: Start a quiz with the code on the wall
     And the field "New code" matches value "Every 60 seconds"
     And I set the field "Door closes after (minutes)" to "20"
     And I press "Save and display"
-    And I follow "Open the wall"
+    And I follow "Wall"
     And I press "Open the door"
     And I should see "The door closes at"
     And I should see "Open the quiz and type the digits."

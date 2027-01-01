@@ -174,18 +174,19 @@ class gate {
             1
         );
         $entry = reset($entries);
-        return $entry && $this->free_until($entry) > $now ? $entry : null;
+        return $entry && self::free_until($entry, (int)($this->quiz->timeopen ?? 0)) > $now ? $entry : null;
     }
 
     /**
      * Until when an entry can be used. Time before the quiz opens does not count.
      *
      * @param \stdClass $entry
+     * @param int $timeopen when the quiz opens, 0 if it is open
      * @return int
      */
-    public function free_until(\stdClass $entry): int {
+    public static function free_until(\stdClass $entry, int $timeopen): int {
         $length = (int)$entry->way === self::BYHAND ? self::FREE_BYHAND : self::FREE;
-        return max((int)$entry->timecreated, (int)($this->quiz->timeopen ?? 0)) + $length;
+        return max((int)$entry->timecreated, $timeopen) + $length;
     }
 
     /**
@@ -209,12 +210,48 @@ class gate {
             if ($wait = misses::wait($this->quiz->id, $this->userid, $now)) {
                 return get_string('pleasewait', 'quizaccess_roomcode', $wait);
             }
-            $error = $this->try_digits($input, $now, $way, $codetime ?? $now);
+            $paper = papers::looks_like($input) ? papers::find(rooms::all($this->quiz->id), $input) : null;
+            $error = $paper ? $this->try_paper($paper, $now) : $this->try_digits($input, $now, $way, $codetime ?? $now);
             if ($error === null) {
                 misses::clear($this->quiz->id, $this->userid);
             }
             return $error;
         });
+    }
+
+    /**
+     * Uses a printed code. It is right in any case here, so a refusal is no guess and costs no try.
+     *
+     * @param \stdClass $paper
+     * @param int $now
+     * @return string|null text if it does not open this door now
+     */
+    private function try_paper(\stdClass $paper, int $now): ?string {
+        $rooms = rooms::all($this->quiz->id);
+        $mine = rooms::for_user($rooms, $this->userid);
+        if (!isset($mine[$paper->roomid])) {
+            return $mine ? self::other_room($mine) : get_string('noroom', 'quizaccess_roomcode');
+        }
+        if (!rooms::is_open($rooms[$paper->roomid], $now)) {
+            return get_string('doorclosed', 'quizaccess_roomcode');
+        }
+        if (!papers::take((int)$paper->id, $this->userid, $now)) {
+            return get_string('paperused', 'quizaccess_roomcode');
+        }
+        $this->add_entry(self::PAPER, (int)$paper->roomid, $now);
+        return null;
+    }
+
+    /**
+     * Sends somebody to the right room.
+     *
+     * @param \stdClass[] $mine
+     * @return string
+     */
+    private static function other_room(array $mine): string {
+        $names = self::names($mine);
+        return $names === '' ? get_string('otherroomplain', 'quizaccess_roomcode')
+            : get_string('otherroom', 'quizaccess_roomcode', $names);
     }
 
     /**
@@ -242,9 +279,7 @@ class gate {
         }
         // A right code of a wrong room is no guess and costs no try.
         if ($this->match(array_diff_key($open, $mine), $input, $codetime, $length)) {
-            $names = self::names($mine);
-            return $names === '' ? get_string('otherroomplain', 'quizaccess_roomcode')
-                : get_string('otherroom', 'quizaccess_roomcode', $names);
+            return self::other_room($mine);
         }
         $left = misses::add($this->quiz->id, $this->userid, $now);
         if (!$left) {
