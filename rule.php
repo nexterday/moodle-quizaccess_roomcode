@@ -54,12 +54,17 @@ class quizaccess_roomcode extends access_rule_base {
 
     #[\Override]
     public function description() {
-        if (!has_capability('quizaccess/roomcode:viewreport', $this->quizobj->get_context())) {
-            return get_string('description', 'quizaccess_roomcode');
+        $links = [];
+        $pages = ['wall.php' => ['viewreport', 'openwall'], 'letin.php' => ['exempt', 'letsomebodyin']];
+        foreach ($pages as $page => [$right, $text]) {
+            if (has_capability("quizaccess/roomcode:$right", $this->quizobj->get_context())) {
+                $url = new moodle_url("/mod/quiz/accessrule/roomcode/$page", ['id' => $this->quizobj->get_cmid()]);
+                $class = ['class' => 'btn btn-outline-primary btn-sm'];
+                $links[] = html_writer::link($url, get_string($text, 'quizaccess_roomcode'), $class);
+            }
         }
-        $url = new moodle_url('/mod/quiz/accessrule/roomcode/wall.php', ['id' => $this->quizobj->get_cmid()]);
-        return get_string('description_staff', 'quizaccess_roomcode') . ' '
-            . html_writer::link($url, get_string('openwall', 'quizaccess_roomcode'), ['class' => 'btn btn-outline-primary btn-sm']);
+        return $links ? get_string('description_staff', 'quizaccess_roomcode') . ' ' . implode(' ', $links)
+            : get_string('description', 'quizaccess_roomcode');
     }
 
     #[\Override]
@@ -85,6 +90,13 @@ class quizaccess_roomcode extends access_rule_base {
             $text = format_text($settings->message, FORMAT_MOODLE, ['context' => $this->quizobj->get_context()]);
             $mform->addElement('html', html_writer::div($text, 'roomcode roomcode-message'));
         }
+        if ($this->gate()->free_entry(time())) {
+            $mform->addElement('html', html_writer::div(
+                get_string('youarein', 'quizaccess_roomcode') . ' ' . get_string('startnow', 'quizaccess_roomcode'),
+                'roomcode roomcode-in'
+            ));
+            return;
+        }
         // A wrong code is an ordinary thing here, so the browser should neither store nor correct what is typed.
         $mform->addElement('text', 'roomcode_code', get_string('codefromwall', 'quizaccess_roomcode'), [
             'size' => 12,
@@ -96,6 +108,12 @@ class quizaccess_roomcode extends access_rule_base {
         $mform->setType('roomcode_code', PARAM_RAW_TRIMMED);
         if ($settings->display === settings::QR) {
             $mform->addElement('static', 'roomcode_hint', '', get_string('scanonly', 'quizaccess_roomcode'));
+        }
+        if ($settings->display !== settings::DIGITS) {
+            global $OUTPUT, $PAGE;
+            $context = ['cmid' => $this->quizobj->get_cmid()];
+            $mform->addElement('html', $OUTPUT->render_from_template('quizaccess_roomcode/phone', $context));
+            $PAGE->requires->js_call_amd('quizaccess_roomcode/phone', 'init');
         }
     }
 

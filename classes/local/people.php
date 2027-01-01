@@ -60,6 +60,42 @@ class people {
     }
 
     /**
+     * Fields needed to show names and student numbers.
+     *
+     * @return string for expected()
+     */
+    public static function name_fields(): string {
+        return 'u.id, u.idnumber' . \core_user\fields::for_name()->get_sql('u')->selects;
+    }
+
+    /**
+     * Names for a list to choose from, sorted, with the student number if the person may see it.
+     *
+     * @param \stdClass[] $users from expected() with name_fields()
+     * @param access $access
+     * @return string[] by user id, not escaped
+     */
+    public static function labels(array $users, access $access): array {
+        $number = self::shows_number($access);
+        $labels = array_map(
+            fn($user) => fullname($user) . ($number && $user->idnumber !== '' ? " ($user->idnumber)" : ''),
+            $users
+        );
+        \core_collator::asort($labels);
+        return $labels;
+    }
+
+    /**
+     * Whether the site shows student numbers to this person.
+     *
+     * @param access $access
+     * @return bool
+     */
+    public static function shows_number(access $access): bool {
+        return in_array('idnumber', \core_user\fields::get_identity_fields($access->context, false));
+    }
+
+    /**
      * The room of each person, by the same order as rooms::for_user(), for many people at once.
      *
      * @param int[] $userids

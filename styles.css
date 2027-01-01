@@ -305,6 +305,47 @@ input.form-control.roomcode-field {
     margin-bottom: 1rem;
 }
 
+/* The page after the scan. */
+.roomcode-enter {
+    align-content: center;
+    display: grid;
+    justify-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.roomcode-card {
+    background: var(--rc-ground);
+    border: 1px solid var(--rc-line);
+    border-radius: 1rem;
+    max-width: 28rem;
+    overflow-wrap: anywhere;
+    padding: 1.5rem;
+    width: 100%;
+}
+
+.roomcode .roomcode-title {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 0 0 1rem;
+}
+
+.roomcode-choice {
+    display: grid;
+    gap: .75rem;
+}
+
+.roomcode-in,
+.roomcode-ready {
+    background: var(--rc-accent-soft);
+    border-radius: .5rem;
+    color: var(--rc-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding: .75rem 1rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .roomcode-tools {
         transition: none;
